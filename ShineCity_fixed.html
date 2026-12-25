@@ -1,0 +1,2673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Kisii Shine City Cleaners — Order & Car Wash Manager</title>
+  <meta name="theme-color" content="#0369a1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Shine City" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230369a1'/%3E%3Cpath d='M64 20l10 28 28 10-28 10-10 28-10-28-28-10 28-10z' fill='%23fcd34d'/%3E%3Ccircle cx='96' cy='96' r='10' fill='%2338bdf8'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230369a1'/%3E%3Cpath d='M64 20l10 28 28 10-28 10-10 28-10-28-28-10 28-10z' fill='%23fcd34d'/%3E%3Ccircle cx='96' cy='96' r='10' fill='%2338bdf8'/%3E%3C/svg%3E" />
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Kisii%20Shine%20City%20Cleaners%22%2C%22short_name%22%3A%22Shine%20City%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f1f5f9%22%2C%22theme_color%22%3A%22%230369a1%22%7D" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script>
+    window.lucide = window.lucide || { createIcons() {} };
+    window.Chart = window.Chart || class { destroy() {} update() {} };
+    if (!window.tailwind) { window.tailwind = {}; document.write('<style>.hidden{display:none!important}body{font-family:system-ui,sans-serif}button,input,select{padding:6px;margin:2px}.fixed{position:fixed}.inset-0{top:0;right:0;bottom:0;left:0}.bottom-0{bottom:0}.left-0{left:0}.right-0{right:0}.z-30{z-index:30}.z-50{z-index:50}.bg-white{background:#fff;color:#0f172a}.overflow-y-auto{overflow-y:auto}.grid-cols-4{display:grid;grid-template-columns:repeat(4,1fr)}body{padding-bottom:90px}*{box-sizing:border-box;min-width:0}.overflow-x-auto,.overflow-hidden{overflow-x:auto}.w-full{width:100%}input,select,textarea{max-width:100%}main{overflow-x:hidden}table{display:block;max-width:100%;overflow-x:auto}</style>'); }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .tab-active {
+      color: #0284c7;
+      background-color: #e0f2fe;
+    }
+    .modal-backdrop {
+      background-color: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(2px);
+    }
+    @keyframes slideUp {
+      from { transform: translateY(16px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .animate-slide-up { animation: slideUp 0.2s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .animate-fade-in { animation: fadeIn 0.18s ease-out; }
+    @media print {
+      body * { visibility: hidden !important; }
+      #receiptPrintable, #receiptPrintable * { visibility: visible !important; }
+      #receiptPrintable {
+        position: fixed !important;
+        left: 0; top: 0; width: 100%;
+        background: #ffffff !important;
+        box-shadow: none !important;
+        border: none !important;
+        padding: 24px !important;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24 md:pb-8">
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 bg-sky-700 text-white shadow-md">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+          <i data-lucide="sparkles" class="w-5 h-5 text-amber-300"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 id="headerBusinessName" class="text-base sm:text-lg font-bold leading-tight truncate">Kisii Shine City Cleaners</h1>
+          <p class="text-[11px] sm:text-xs text-sky-100 truncate">
+            Rate: <span id="headerRate" class="font-semibold text-white">KSh 45/ft²</span> · Pochi: <span id="headerPochi" class="font-semibold text-amber-200">0721241323</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-1 bg-sky-800/60 p-1 rounded-xl shrink-0">
+        <button data-tab="carpets" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold transition flex items-center gap-1.5">
+          <i data-lucide="layers" class="w-4 h-4"></i> Carpets
+        </button>
+        <button data-tab="carwash" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold transition flex items-center gap-1.5">
+          <i data-lucide="car" class="w-4 h-4"></i> Car Wash
+        </button>
+        <button data-tab="summary" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold transition flex items-center gap-1.5">
+          <i data-lucide="bar-chart-3" class="w-4 h-4"></i> Summary
+        </button>
+        <button data-tab="settings" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold transition flex items-center gap-1.5">
+          <i data-lucide="settings" class="w-4 h-4"></i> Settings
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-5xl mx-auto px-3 sm:px-4 pt-4">
+
+    <!-- ==================== CARPETS VIEW ==================== -->
+    <section id="view-carpets" class="space-y-4">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+        <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200/80">
+          <p class="text-[11px] font-medium text-slate-500 uppercase tracking-wide">Active Orders</p>
+          <p id="kpiCarpetActive" class="text-xl font-extrabold text-slate-900 mt-0.5">0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200/80">
+          <p class="text-[11px] font-medium text-amber-600 uppercase tracking-wide">Ready Delivery</p>
+          <p id="kpiCarpetReady" class="text-xl font-extrabold text-amber-600 mt-0.5">0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200/80">
+          <p class="text-[11px] font-medium text-emerald-600 uppercase tracking-wide">Collected (KSh)</p>
+          <p id="kpiCarpetPaid" class="text-xl font-extrabold text-emerald-600 mt-0.5">0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200/80">
+          <p class="text-[11px] font-medium text-rose-600 uppercase tracking-wide">Balance Due (KSh)</p>
+          <p id="kpiCarpetUnpaid" class="text-xl font-extrabold text-rose-600 mt-0.5">0</p>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-2.5 sm:items-center sm:justify-between">
+        <div class="relative flex-1">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <input id="carpetSearch" type="text" placeholder="Search name, phone, location, staff or ID..."
+            class="w-full pl-9 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
+        </div>
+        <div class="flex gap-2 shrink-0">
+          <select id="carpetDateFilter" aria-label="Carpet date filter" class="bg-white border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-sky-500">
+            <option value="all">All Time</option>
+            <option value="today">Today</option>
+            <option value="week">This Week</option>
+            <option value="month">This Month</option>
+          </select>
+          <button id="btnNewCarpet" class="flex-1 sm:flex-none bg-sky-600 hover:bg-sky-700 active:scale-[0.98] text-white font-semibold px-4 py-2.5 rounded-xl text-sm shadow-sm flex items-center justify-center gap-2 transition">
+            <i data-lucide="plus" class="w-4 h-4"></i> New Carpet Order
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="carpetFilters">
+        <button data-status="All" class="carpet-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition bg-slate-900 text-white">All</button>
+        <button data-status="Picked Up" class="carpet-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition bg-white text-slate-600 border border-slate-200">Picked Up</button>
+        <button data-status="Washing" class="carpet-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition bg-white text-slate-600 border border-slate-200">Washing</button>
+        <button data-status="Ready" class="carpet-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition bg-white text-slate-600 border border-slate-200">Ready</button>
+        <button data-status="Delivered" class="carpet-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition bg-white text-slate-600 border border-slate-200">Delivered</button>
+      </div>
+
+      <div id="carpetList" class="space-y-3"></div>
+    </section>
+
+    <!-- ==================== CAR WASH VIEW ==================== -->
+    <section id="view-carwash" class="hidden space-y-4">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+        <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200/80">
+          <p class="text-[11px] font-medium text-slate-500 uppercase tracking-wide">Total Vehicles</p>
+          <p id="kpiCarTotal" class="text-xl font-extrabold text-slate-900 mt-0.5">0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200/80">
+          <p class="text-[11px] font-medium text-sky-600 uppercase tracking-wide">In Queue</p>
+          <p id="kpiCarActive" class="text-xl font-extrabold text-sky-600 mt-0.5">0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200/80">
+          <p class="text-[11px] font-medium text-emerald-600 uppercase tracking-wide">Collected (KSh)</p>
+          <p id="kpiCarPaid" class="text-xl font-extrabold text-emerald-600 mt-0.5">0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200/80">
+          <p class="text-[11px] font-medium text-rose-600 uppercase tracking-wide">Balance Due (KSh)</p>
+          <p id="kpiCarUnpaid" class="text-xl font-extrabold text-rose-600 mt-0.5">0</p>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-2.5 sm:items-center sm:justify-between">
+        <div class="relative flex-1">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <input id="carSearch" type="text" placeholder="Search plate, vehicle type, staff or phone..."
+            class="w-full pl-9 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
+        </div>
+        <div class="flex gap-2 shrink-0">
+          <select id="carDateFilter" aria-label="Car wash date filter" class="bg-white border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-sky-500">
+            <option value="all">All Time</option>
+            <option value="today">Today</option>
+            <option value="week">This Week</option>
+            <option value="month">This Month</option>
+          </select>
+          <button id="btnNewCar" class="flex-1 sm:flex-none bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white font-semibold px-4 py-2.5 rounded-xl text-sm shadow-sm flex items-center justify-center gap-2 transition">
+            <i data-lucide="plus" class="w-4 h-4"></i> Log Vehicle
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="carFilters">
+        <button data-status="All" class="car-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition bg-slate-900 text-white">All</button>
+        <button data-status="Washing" class="car-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition bg-white text-slate-600 border border-slate-200">Washing</button>
+        <button data-status="Ready" class="car-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition bg-white text-slate-600 border border-slate-200">Ready</button>
+        <button data-status="Completed" class="car-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition bg-white text-slate-600 border border-slate-200">Completed</button>
+      </div>
+
+      <div id="carList" class="space-y-3"></div>
+    </section>
+
+    <!-- ==================== SUMMARY VIEW ==================== -->
+    <section id="view-summary" class="hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-base font-bold text-slate-900">Financials, History & Audit Trail</h2>
+        <select id="summaryDateFilter" aria-label="Summary date filter" class="bg-white border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500">
+          <option value="all">All Time</option>
+          <option value="today">Today</option>
+          <option value="week">This Week</option>
+          <option value="month">This Month</option>
+        </select>
+      </div>
+
+      <!-- Summary Sub-tabs -->
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" id="summarySubTabs">
+        <button data-sub="statement" class="sum-sub-btn px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition bg-slate-900 text-white">P&amp;L Statement</button>
+        <button data-sub="payments" class="sum-sub-btn px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition bg-white text-slate-600 border border-slate-200">Payment History</button>
+        <button data-sub="expenses" class="sum-sub-btn px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition bg-white text-slate-600 border border-slate-200">Expenses</button>
+        <button data-sub="audit" class="sum-sub-btn px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition bg-white text-slate-600 border border-slate-200">Audit Trail</button>
+      </div>
+
+      <!-- SUB: P&L Statement -->
+      <div id="sub-statement" class="space-y-4">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
+            <p class="text-[11px] font-medium text-slate-500 uppercase tracking-wide">Total Cash In</p>
+            <p id="sumTotalPaid" class="text-xl sm:text-2xl font-extrabold text-emerald-600 mt-1">KSh 0</p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
+            <p class="text-[11px] font-medium text-slate-500 uppercase tracking-wide">Pending Balance</p>
+            <p id="sumTotalUnpaid" class="text-xl sm:text-2xl font-extrabold text-rose-600 mt-1">KSh 0</p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
+            <p class="text-[11px] font-medium text-slate-500 uppercase tracking-wide">Total Expenses</p>
+            <p id="sumTotalExpenses" class="text-xl sm:text-2xl font-extrabold text-amber-600 mt-1">KSh 0</p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
+            <p class="text-[11px] font-medium text-slate-500 uppercase tracking-wide">Net Profit (Cash)</p>
+            <p id="sumNetProfit" class="text-xl sm:text-2xl font-extrabold text-sky-700 mt-1">KSh 0</p>
+          </div>
+        </div>
+
+        <!-- Detailed Profit & Loss Card -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">Detailed Profit &amp; Loss Statement</h3>
+              <p id="pnlPeriodLabel" class="text-[11px] text-slate-500">All Time</p>
+            </div>
+            <button type="button" id="btnClosing" class="bg-slate-900 text-white font-semibold text-xs px-3 py-1.5 rounded-xl">Copy today's closing report</button>
+            <button id="btnExportStatement" class="bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 font-semibold text-xs px-3 py-1.5 rounded-xl flex items-center gap-1.5 transition">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i> Export P&amp;L CSV
+            </button>
+          </div>
+          <div id="pnlBody" class="space-y-1.5 text-xs"></div>
+        </div>
+
+        <!-- Charts -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
+            <h3 class="text-sm font-bold text-slate-800 mb-3">Revenue Breakdown (Collected vs Balance)</h3>
+            <div class="relative h-64">
+              <canvas id="revenueChart"></canvas>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
+            <h3 class="text-sm font-bold text-slate-800 mb-3">Carpet Order Statuses</h3>
+            <div id="statusChartWrap" class="relative h-64">
+              <canvas id="statusChart"></canvas>
+            </div>
+            <div id="statusChartEmpty" class="hidden h-64 flex flex-col items-center justify-center text-slate-400 text-xs">
+              <i data-lucide="pie-chart" class="w-8 h-8 mb-2 opacity-50"></i>
+              <span>No carpet orders in this period yet.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick CSV Export Panel -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-sm font-bold text-slate-800">Export Records (CSV)</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Download orders, car wash logs, payments, and expenses.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="btnExportCarpets" class="bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 font-semibold text-xs px-3 py-2 rounded-xl flex items-center gap-1.5 transition">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i> Carpets
+            </button>
+            <button id="btnExportCars" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-semibold text-xs px-3 py-2 rounded-xl flex items-center gap-1.5 transition">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i> Car Wash
+            </button>
+            <button id="btnExportExpenses" class="bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-semibold text-xs px-3 py-2 rounded-xl flex items-center gap-1.5 transition">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i> Expenses
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB: Payment History -->
+      <div id="sub-payments" class="hidden bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900">Payment History Log</h3>
+            <p class="text-xs text-slate-500">All full payments, optional deposits, balance settlements, and reversals.</p>
+          </div>
+          <div class="flex gap-2">
+            <input id="payHistorySearch" type="text" placeholder="Search ID, name or M-Pesa ref..."
+              class="px-3 py-1.5 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-sky-500 focus:outline-none" />
+            <button id="btnExportPayments" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-semibold text-xs px-3 py-1.5 rounded-xl flex items-center gap-1.5 transition shrink-0">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i> CSV
+            </button>
+          </div>
+        </div>
+        <div id="paymentHistoryList" class="space-y-2"></div>
+      </div>
+
+      <!-- SUB: Expenses -->
+      <div id="sub-expenses" class="hidden bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900">Daily Expenses</h3>
+            <p class="text-xs text-slate-500">Track soap, fuel, water, and staff wages for accurate net profit.</p>
+          </div>
+          <button id="btnAddExpense" class="bg-amber-500 hover:bg-amber-600 text-white font-semibold text-xs px-3.5 py-2 rounded-xl flex items-center gap-1.5 transition shrink-0">
+            <i data-lucide="plus" class="w-4 h-4"></i> Add Expense
+          </button>
+        </div>
+        <div id="expenseList" class="space-y-2"></div>
+      </div>
+
+      <!-- SUB: Audit Trail -->
+      <div id="sub-audit" class="hidden bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900">Audit Trail</h3>
+            <p class="text-xs text-slate-500">Logs rate changes, settings updates, payments, edits, status moves, and backups.</p>
+          </div>
+          <button id="btnExportAudit" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs px-3 py-1.5 rounded-xl flex items-center gap-1.5 transition shrink-0">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i> Audit CSV
+          </button>
+        </div>
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" id="auditFilters">
+          <button data-cat="All" class="audit-filter-btn px-3 py-1 rounded-full text-[11px] font-semibold bg-slate-900 text-white whitespace-nowrap">All</button>
+          <button data-cat="Rate Change" class="audit-filter-btn px-3 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 whitespace-nowrap">Rates &amp; Settings</button>
+          <button data-cat="Payment" class="audit-filter-btn px-3 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 whitespace-nowrap">Payments</button>
+          <button data-cat="Order" class="audit-filter-btn px-3 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 whitespace-nowrap">Orders &amp; Status</button>
+          <button data-cat="Backup" class="audit-filter-btn px-3 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 whitespace-nowrap">Backups</button>
+        </div>
+        <div id="auditList" class="space-y-2 max-h-[420px] overflow-y-auto pr-1"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SETTINGS VIEW ==================== -->
+    <section id="view-settings" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 space-y-4">
+        <div>
+          <h2 class="text-base font-bold text-slate-900">Business & Pricing Settings</h2>
+          <p class="text-xs text-slate-500">Every change to rates or payment details is recorded in the Audit Trail automatically.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Business Name</label>
+            <input id="setBusinessName" type="text" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Carpet Rate (KSh / ft²)</label>
+            <input id="setCarpetRate" type="number" min="1" step="1" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Min Carpet Charge (KSh)</label>
+            <input id="setMinCharge" type="number" min="0" step="10" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Pochi La Biashara No.</label>
+            <input id="setPochiNumber" type="text" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="border-t border-slate-100 pt-4 space-y-2.5">
+          <h3 class="text-sm font-bold text-slate-800">Default Car Wash Prices (KSh)</h3>
+          <div class="overflow-x-auto">
+            <table id="carPriceSettingsTable" class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="text-slate-500 border-b border-slate-200">
+                  <th class="py-2 pr-2 font-semibold">Vehicle</th>
+                  <th class="py-2 px-1 font-semibold">Body Wash</th>
+                  <th class="py-2 px-1 font-semibold">Full Wash</th>
+                  <th class="py-2 px-1 font-semibold">Engine</th>
+                  <th class="py-2 pl-1 font-semibold">Detailing</th>
+                </tr>
+              </thead>
+              <tbody id="carPriceSettingsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="border-t border-slate-100 pt-4 space-y-3">
+          <h3 class="text-sm font-bold text-slate-800">SMS / WhatsApp Message Templates</h3>
+          <p class="text-[11px] text-slate-500">
+            Placeholders: <code class="bg-slate-100 px-1 rounded">{business}</code> <code class="bg-slate-100 px-1 rounded">{name}</code> <code class="bg-slate-100 px-1 rounded">{orderId}</code> <code class="bg-slate-100 px-1 rounded">{area}</code> <code class="bg-slate-100 px-1 rounded">{total}</code> <code class="bg-slate-100 px-1 rounded">{balance}</code> <code class="bg-slate-100 px-1 rounded">{pochi}</code>
+          </p>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Order Confirmation Message (After Measuring)</label>
+            <textarea id="setTplConfirm" rows="3" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Ready for Delivery & Payment Prompt</label>
+            <textarea id="setTplReady" rows="3" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none"></textarea>
+          </div>
+        </div>
+
+        <button id="btnSaveSettings" class="bg-sky-600 hover:bg-sky-700 text-white font-semibold px-5 py-2.5 rounded-xl text-sm shadow-sm transition">
+          Save Settings
+        </button>
+      </div>
+
+      <!-- Automatic Backup (WhatsApp-style) & Sync -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
+              <i data-lucide="database-backup" class="w-4 h-4 text-sky-600"></i> Automatic Backup &amp; Merge Sync
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">Choose how often automatic snapshots are saved on this device, just like WhatsApp backups.</p>
+          </div>
+          <span id="lastBackupBadge" class="text-[11px] font-semibold bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">Last backup: Never</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Auto-Backup Frequency</label>
+            <select id="setBackupFreq" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm bg-white focus:ring-2 focus:ring-sky-500 focus:outline-none">
+              <option value="off">Off (Manual only)</option>
+              <option value="daily">Daily</option>
+              <option value="weekly">Weekly</option>
+              <option value="monthly">Monthly</option>
+            </select>
+          </div>
+          <button id="btnBackupNow" class="bg-sky-600 hover:bg-sky-700 text-white font-semibold px-4 py-2 rounded-xl text-sm flex items-center justify-center gap-1.5 transition">
+            <i data-lucide="save" class="w-4 h-4"></i> Back Up Now
+          </button>
+        </div>
+
+        <div id="backupSnapshotsWrap" class="space-y-1.5">
+          <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Saved Local Snapshots (Last 5)</p>
+          <div id="backupSnapshotsList" class="space-y-1.5"></div>
+        </div>
+
+        <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-100">
+          <button id="btnBackupJson" class="bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 font-semibold text-xs px-4 py-2 rounded-xl flex items-center gap-1.5 transition">
+            <i data-lucide="download-cloud" class="w-4 h-4"></i> Download Backup (.json)
+          </button>
+          <label class="cursor-pointer bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-semibold text-xs px-4 py-2 rounded-xl flex items-center gap-1.5 transition">
+            <i data-lucide="git-merge" class="w-4 h-4"></i> Merge Import (.json)
+            <input id="inputRestoreJson" type="file" accept=".json,application/json" class="hidden" />
+          </label>
+          <button id="btnRestoreSample" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs px-4 py-2 rounded-xl transition">Restore Sample Data</button>
+          <button id="btnClearAll" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-semibold text-xs px-4 py-2 rounded-xl transition">Clear All Data</button>
+        </div>
+
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-900 space-y-1">
+          <p class="font-bold">Cross-Device Sync &amp; Future Login Note</p>
+          <p><strong>Merge Import</strong> combines records from another device without erasing your previous data, and open tabs on the same device sync live automatically. Because this runs as a standalone browser app without a cloud server, automatic live sync across <em>separate phones</em> requires connecting a cloud database (like Supabase or Firebase) later. Header authentication is also held back until all staff are identified.</p>
+        </div>
+      </div>
+
+      <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 text-xs text-sky-900 space-y-1">
+        <p class="font-bold flex items-center gap-1.5"><i data-lucide="info" class="w-4 h-4"></i> How Messaging Works</p>
+        <p>Tapping <strong>WhatsApp</strong> or <strong>SMS</strong> opens your phone's messaging app with the client's number, balance due, and Pochi La Biashara details already filled in. For automatic background sending without tapping Send, connect an SMS API (like Africa's Talking) or WhatsApp Business API to a hosted backend.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Staff Name Suggestions Datalist (no staff profiling) -->
+  <datalist id="staffSuggestions"></datalist>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-white border-t border-slate-200 shadow-lg no-print">
+    <div class="grid grid-cols-4 gap-1 px-2 py-1.5">
+      <button data-tab="carpets" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold transition">
+        <i data-lucide="layers" class="w-5 h-5 mb-0.5"></i> Carpets
+      </button>
+      <button data-tab="carwash" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold transition">
+        <i data-lucide="car" class="w-5 h-5 mb-0.5"></i> Car Wash
+      </button>
+      <button data-tab="summary" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold transition">
+        <i data-lucide="bar-chart-3" class="w-5 h-5 mb-0.5"></i> Summary
+      </button>
+      <button data-tab="settings" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold transition">
+        <i data-lucide="settings" class="w-5 h-5 mb-0.5"></i> Settings
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== MODAL: CARPET ORDER ==================== -->
+  <div id="carpetModal" class="hidden fixed inset-0 z-40 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl shadow-2xl max-h-[92vh] overflow-y-auto animate-slide-up">
+      <div class="sticky top-0 bg-white border-b border-slate-100 px-5 py-3.5 flex items-center justify-between">
+        <h2 id="carpetModalTitle" class="text-base font-bold text-slate-900">New Carpet Order</h2>
+        <button id="closeCarpetModal" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="carpetForm" class="p-5 space-y-4">
+        <input type="hidden" id="editCarpetId" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Client Name *</label>
+            <input id="cName" type="text" required placeholder="e.g. Mary Moraa"
+              class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Phone Number *</label>
+            <input id="cPhone" type="tel" required placeholder="e.g. 0712 345 678"
+              class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none" />
+            <p id="cPhoneError" class="hidden text-[11px] text-rose-600 mt-1">Enter a valid Kenyan phone number (e.g. 0712345678).</p>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Pickup / Delivery Location *</label>
+          <input id="cLocation" type="text" required placeholder="e.g. Mwembe, near Gate B"
+            class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Staff Who Worked On It (Ref)</label>
+            <input id="cStaff" list="staffSuggestions" type="text" placeholder="e.g. Brian"
+              class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Delivery Window (Opt.)</label>
+            <input id="cSchedule" type="text" placeholder="e.g. Tomorrow 10:00 AM"
+              class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-semibold text-slate-700">Carpet Measurements (feet)</label>
+            <button type="button" id="btnAddPiece" class="text-xs font-semibold text-sky-600 hover:text-sky-800 flex items-center gap-1">
+              <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i> Add another carpet
+            </button>
+          </div>
+          <div id="piecesContainer" class="space-y-2"></div>
+        </div>
+
+        <div class="bg-sky-50 border border-sky-200 rounded-xl p-3.5 flex items-center justify-between gap-2">
+          <div>
+            <p class="text-[11px] font-semibold text-sky-700 uppercase tracking-wide">Calculated Total</p>
+            <p class="text-xs text-sky-600 mt-0.5"><span id="liveArea">0</span> ft² × KSh <span id="liveRate">45</span>/ft²</p>
+            <p id="liveMinNote" class="hidden text-[11px] text-amber-700 font-semibold mt-0.5"></p>
+          </div>
+          <p id="livePrice" class="text-2xl font-extrabold text-sky-900 shrink-0">KSh 0</p>
+        </div>
+
+        <label id="useCurrentRateWrap" class="hidden items-center gap-2 text-xs text-slate-700 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200">
+          <input id="cUseCurrentRate" type="checkbox" class="rounded border-slate-300 text-sky-600 focus:ring-sky-500" />
+          <span>Update order rate to current rate (<span id="cCurrentRateLabel">KSh 45/ft²</span>)</span>
+        </label>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Notes (Optional)</label>
+          <input id="cNotes" type="text" placeholder="e.g. Heavy stain, fluffy carpet, call on arrival"
+            class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none" />
+        </div>
+
+        <button id="carpetSubmitBtn" type="submit" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-semibold py-2.5 rounded-xl text-sm shadow-sm transition">
+          Save Order & Prepare Message
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CAR WASH ==================== -->
+  <div id="carModal" class="hidden fixed inset-0 z-40 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl shadow-2xl max-h-[92vh] overflow-y-auto animate-slide-up">
+      <div class="sticky top-0 bg-white border-b border-slate-100 px-5 py-3.5 flex items-center justify-between">
+        <h2 id="carModalTitle" class="text-base font-bold text-slate-900">Log Car Wash Vehicle</h2>
+        <button id="closeCarModal" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="carForm" class="p-5 space-y-4">
+        <input type="hidden" id="editCarId" />
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Number Plate *</label>
+            <input id="vPlate" type="text" required placeholder="e.g. KDG 412A"
+              class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm uppercase focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Client Phone (Opt.)</label>
+            <input id="vPhone" type="tel" placeholder="e.g. 0722 000 111"
+              class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+            <p id="vPhoneError" class="hidden text-[11px] text-rose-600 mt-1">Invalid phone number.</p>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Staff Who Washed It (Ref)</label>
+          <input id="vStaff" list="staffSuggestions" type="text" placeholder="e.g. Dennis"
+            class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Vehicle Type</label>
+            <select id="vType" class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+              <option value="Saloon">Saloon</option>
+              <option value="SUV / 4x4">SUV / 4x4</option>
+              <option value="Matatu / Van">Matatu / Van</option>
+              <option value="Pick-up / Truck">Pick-up / Truck</option>
+              <option value="Boda Boda">Boda Boda</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Service</label>
+            <select id="vService" class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+              <option value="Body Wash">Body Wash</option>
+              <option value="Full Wash (In & Out)">Full Wash (In & Out)</option>
+              <option value="Engine Wash">Engine Wash</option>
+              <option value="Interior Detailing">Interior Detailing</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Price (KSh) *</label>
+          <input id="vPrice" type="number" required min="1" step="1"
+            class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm font-bold focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+          <p class="text-[11px] text-slate-400 mt-1">Record payment or optional deposit from the vehicle card after saving.</p>
+        </div>
+
+        <button id="carSubmitBtn" type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-xl text-sm shadow-sm transition">
+          Log Vehicle
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: RECORD PAYMENT / DEPOSIT ==================== -->
+  <div id="paymentModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl overflow-hidden animate-fade-in">
+      <div class="px-5 py-3.5 bg-emerald-700 text-white flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-bold">Record Payment</h3>
+          <p id="payModalSubtitle" class="text-xs text-emerald-100"></p>
+        </div>
+        <button id="closePaymentModal" class="p-1 rounded-lg hover:bg-white/10"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="paymentForm" class="p-5 space-y-3.5">
+        <div id="paySummaryBox" class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs space-y-1">
+          <div class="flex justify-between"><span class="text-slate-500">Order Total</span><span id="payTotalText" class="font-bold">KSh 0</span></div>
+          <div class="flex justify-between"><span class="text-slate-500">Deposit Paid</span><span id="payDepositPaidText" class="font-bold text-amber-700">KSh 0</span></div>
+          <div class="flex justify-between border-t border-slate-200 pt-1"><span class="font-semibold text-slate-700">Balance Due</span><span id="payBalanceText" class="font-extrabold text-rose-600">KSh 0</span></div>
+        </div>
+
+        <div id="payTypeWrap">
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Payment Type (No Partial Installments)</label>
+          <select id="payType" class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+            <option value="Full Payment">Full Payment</option>
+            <option value="Deposit">Optional Deposit</option>
+          </select>
+        </div>
+
+        <div id="payAmountWrap" class="hidden">
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Deposit Amount (KSh) *</label>
+          <input id="payDepositAmount" type="number" min="1" step="1" placeholder="e.g. 1000"
+            class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm font-bold focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+          <p id="payDepositErr" class="hidden text-[11px] text-rose-600 mt-1">Deposit must be greater than 0 and less than the order total.</p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Payment Method</label>
+            <select id="payMethod" class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+              <option value="Pochi La Biashara">Pochi La Biashara</option>
+              <option value="Cash">Cash</option>
+              <option value="Bank / Other">Bank / Other</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">M-Pesa Code / Reference (Optional)</label>
+            <input id="payRef" type="text" placeholder="e.g. SLK84AB12C"
+              class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm uppercase focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="flex gap-2 pt-1">
+          <button type="button" id="btnReversePayment" class="hidden px-3 py-2.5 rounded-xl text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition">
+            Reverse / Reset
+          </button>
+          <button type="submit" id="btnSavePayment" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-xl text-sm shadow-sm transition">
+            Record Full Payment
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: EXPENSE ==================== -->
+  <div id="expenseModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl overflow-hidden animate-fade-in">
+      <div class="px-5 py-3.5 bg-amber-500 text-white flex items-center justify-between">
+        <h3 class="text-sm font-bold">Add Daily Expense</h3>
+        <button id="closeExpenseModal" class="p-1 rounded-lg hover:bg-white/10"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="expenseForm" class="p-5 space-y-3.5">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Category</label>
+          <select id="expCategory" class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm bg-white focus:ring-2 focus:ring-amber-500 focus:outline-none">
+            <option value="Detergent / Soap">Detergent / Soap</option>
+            <option value="Fuel / Delivery">Fuel / Delivery</option>
+            <option value="Staff / Labor">Staff / Labor</option>
+            <option value="Water / Electricity">Water / Electricity</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Amount (KSh) *</label>
+          <input id="expAmount" type="number" required min="1" step="1" placeholder="e.g. 500"
+            class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm font-bold focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Note (Optional)</label>
+          <input id="expNote" type="text" placeholder="e.g. 5L carpet shampoo"
+            class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+        </div>
+        <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-white font-semibold py-2.5 rounded-xl text-sm shadow-sm transition">
+          Save Expense
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: RECEIPT ==================== -->
+  <div id="receiptModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl overflow-hidden animate-fade-in">
+      <div id="receiptPrintable" class="p-5 space-y-4">
+        <div class="text-center border-b border-dashed border-slate-300 pb-3">
+          <h3 id="recBizName" class="text-base font-extrabold text-slate-900">Kisii Shine City Cleaners</h3>
+          <p class="text-xs text-slate-500">Pochi La Biashara: <span id="recPochi" class="font-semibold text-slate-700">0721241323</span></p>
+          <p id="recOrderMeta" class="text-[11px] text-slate-400 mt-1"></p>
+        </div>
+        <div id="recDetails" class="space-y-1.5 text-xs text-slate-700"></div>
+        <div class="border-t border-dashed border-slate-300 pt-3 space-y-1">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase text-slate-500">Total Amount</span>
+            <span id="recTotal" class="text-xl font-extrabold text-slate-900">KSh 0</span>
+          </div>
+          <div id="recDepositRow" class="hidden flex items-center justify-between text-xs text-amber-700">
+            <span>Deposit Paid</span>
+            <span id="recDepositAmt" class="font-bold">KSh 0</span>
+          </div>
+          <div id="recBalanceRow" class="hidden flex items-center justify-between text-xs text-rose-600">
+            <span>Balance Due</span>
+            <span id="recBalanceAmt" class="font-bold">KSh 0</span>
+          </div>
+        </div>
+        <div class="flex items-center justify-between bg-slate-50 rounded-xl px-3 py-2">
+          <span class="text-xs font-semibold text-slate-600">Status</span>
+          <span id="recPaidStamp" class="text-xs font-extrabold uppercase px-2.5 py-0.5 rounded-full">UNPAID</span>
+        </div>
+        <p id="recPayRef" class="hidden text-[11px] text-center text-slate-500"></p>
+        <p class="text-center text-[11px] text-slate-400">Thank you for your business!</p>
+      </div>
+      <div class="px-5 pb-4 flex gap-2 no-print">
+        <button id="btnPrintReceipt" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white font-semibold py-2 rounded-xl text-xs flex items-center justify-center gap-1.5 transition">
+          <i data-lucide="printer" class="w-4 h-4"></i> Print / PDF
+        </button>
+        <button id="btnCopyReceipt" class="flex-1 bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 font-semibold py-2 rounded-xl text-xs flex items-center justify-center gap-1.5 transition">
+          <i data-lucide="copy" class="w-4 h-4"></i> Copy Text
+        </button>
+        <button id="closeReceiptModal" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: MESSAGE PREVIEW & SEND ==================== -->
+  <div id="msgModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl shadow-2xl animate-slide-up overflow-hidden">
+      <div class="px-5 py-3.5 bg-slate-900 text-white flex items-center justify-between">
+        <div>
+          <h2 id="msgModalTitle" class="text-sm font-bold">Send Client Message</h2>
+          <p id="msgModalRecipient" class="text-xs text-slate-300"></p>
+        </div>
+        <button id="closeMsgModal" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-200">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-3">
+        <div class="flex gap-2">
+          <button type="button" id="btnTplConfirm" class="flex-1 text-xs font-semibold py-1.5 px-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 transition">Confirmation Quote</button>
+          <button type="button" id="btnTplReady" class="flex-1 text-xs font-semibold py-1.5 px-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 transition">Ready + Payment</button>
+        </div>
+        <textarea id="msgText" rows="6" class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none"></textarea>
+        <div class="grid grid-cols-2 gap-2.5">
+          <a id="btnSendWhatsApp" target="_blank" rel="noopener noreferrer"
+            class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 px-3 rounded-xl text-sm flex items-center justify-center gap-2 transition">
+            <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+          </a>
+          <a id="btnSendSMS"
+            class="bg-sky-600 hover:bg-sky-700 text-white font-semibold py-2.5 px-3 rounded-xl text-sm flex items-center justify-center gap-2 transition">
+            <i data-lucide="message-square" class="w-4 h-4"></i> SMS
+          </a>
+        </div>
+        <button type="button" id="btnCopyMsg" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold py-2 rounded-xl text-xs flex items-center justify-center gap-1.5 transition">
+          <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy Message Text
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CONFIRM DIALOG ==================== -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl p-5 space-y-4 animate-fade-in">
+      <h3 id="confirmTitle" class="text-base font-bold text-slate-900">Confirm Action</h3>
+      <p id="confirmBody" class="text-sm text-slate-600"></p>
+      <div class="flex gap-2 justify-end">
+        <button id="confirmCancel" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">Cancel</button>
+        <button id="confirmOk" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 transition">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed top-16 right-4 z-50 bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg animate-fade-in no-print"></div>
+
+  <script>
+    /* keep the app working if the icon or chart CDN fails */
+    window.lucide = window.lucide || { createIcons() {} };
+    window.Chart = window.Chart || class { destroy() {} };
+  </script>
+  <script>
+    (function () {
+      const STORAGE_KEY = 'kisii_shinecity_data_v3';
+      const SNAPSHOTS_KEY = 'kisii_shinecity_snapshots_v1';
+      const MAX_SNAPSHOTS = 5;
+
+      const DEFAULT_CAR_PRICES = {
+        'Saloon': { 'Body Wash': 300, 'Full Wash (In & Out)': 500, 'Engine Wash': 400, 'Interior Detailing': 1000 },
+        'SUV / 4x4': { 'Body Wash': 400, 'Full Wash (In & Out)': 700, 'Engine Wash': 500, 'Interior Detailing': 1500 },
+        'Matatu / Van': { 'Body Wash': 500, 'Full Wash (In & Out)': 900, 'Engine Wash': 600, 'Interior Detailing': 1800 },
+        'Pick-up / Truck': { 'Body Wash': 500, 'Full Wash (In & Out)': 800, 'Engine Wash': 600, 'Interior Detailing': 1500 },
+        'Boda Boda': { 'Body Wash': 150, 'Full Wash (In & Out)': 200, 'Engine Wash': 150, 'Interior Detailing': 300 }
+      };
+
+      const CAR_SERVICES = ['Body Wash', 'Full Wash (In & Out)', 'Engine Wash', 'Interior Detailing'];
+
+      const DEFAULT_SETTINGS = {
+        businessName: 'Kisii Shine City Cleaners',
+        carpetRate: 45,
+        minCarpetCharge: 0,
+        pochiNumber: '0721241323',
+        backupFrequency: 'daily',
+        lastBackupAt: null,
+        carPrices: JSON.parse(JSON.stringify(DEFAULT_CAR_PRICES)),
+        tplConfirm: 'Hello {name}, thank you for choosing {business}! Your carpet order ({orderId}) has been measured at {area} ft². Total cost is KSh {total}. Free pickup & delivery included. Pay via Pochi La Biashara: {pochi}. We will notify you once it is ready!',
+        tplReady: 'Hello {name}, great news from {business}! Your carpet order ({orderId}) is clean and READY for delivery. Kindly pay the balance of KSh {balance} via Pochi La Biashara: {pochi} so we can dispatch your delivery. Thank you!'
+      };
+
+      function getSampleData() {
+        const t1 = new Date(Date.now() - 86400000 * 2).toISOString();
+        const t2 = new Date(Date.now() - 86400000 * 1.2).toISOString();
+        const t3 = new Date(Date.now() - 3600000 * 5).toISOString();
+        const t4 = new Date(Date.now() - 3600000 * 2).toISOString();
+        return {
+          settings: JSON.parse(JSON.stringify(DEFAULT_SETTINGS)),
+          nextCarpetNum: 105,
+          nextCarNum: 204,
+          nextExpenseNum: 3,
+          nextPayNum: 4,
+          nextAuditNum: 4,
+          carpets: [
+            {
+              id: 'CP-104', name: 'Grace Kerubo', phone: '0722456789', location: 'Mwembe, Opposite Shell',
+              staff: 'Brian', schedule: 'Today, 4:00 PM', pieces: [{ length: 10, width: 8 }],
+              area: 80, rate: 45, total: 3600, depositPaid: 1000, status: 'Ready', paid: false,
+              payMethod: 'Pochi La Biashara', payRef: 'SLK91XY001',
+              notes: 'Fluffy beige carpet — KSh 1,000 deposit received', createdAt: t2, updatedAt: t2
+            },
+            {
+              id: 'CP-103', name: 'David Nyangau', phone: '0715890123', location: 'Milimani, House 14',
+              staff: 'Dennis', schedule: 'Tomorrow, 10:00 AM', pieces: [{ length: 12, width: 9 }, { length: 6, width: 4 }],
+              area: 132, rate: 45, total: 5940, depositPaid: 0, status: 'Washing', paid: false,
+              payMethod: '', payRef: '', notes: '2 carpets — living room & hallway', createdAt: t3, updatedAt: t3
+            },
+            {
+              id: 'CP-102', name: 'Faith Mogaka', phone: '0790334455', location: 'Nyanchwa, Near Hospital Rd',
+              staff: '', schedule: '', pieces: [{ length: 8, width: 6 }],
+              area: 48, rate: 45, total: 2160, depositPaid: 0, status: 'Picked Up', paid: false,
+              payMethod: '', payRef: '', notes: 'Tea stain on corner', createdAt: t4, updatedAt: t4
+            },
+            {
+              id: 'CP-101', name: 'Kevin Ondieki', phone: '0701122334', location: 'Daraja Mbili Apartments',
+              staff: 'Brian', schedule: 'Delivered', pieces: [{ length: 10, width: 7 }],
+              area: 70, rate: 45, total: 3150, depositPaid: 0, status: 'Delivered', paid: true,
+              payMethod: 'Pochi La Biashara', payRef: 'SLK84AB12C', notes: '', createdAt: t1, updatedAt: t1
+            }
+          ],
+          cars: [
+            {
+              id: 'CW-203', plate: 'KDG 412A', phone: '0711998877', staff: 'Dennis',
+              type: 'SUV / 4x4', service: 'Full Wash (In & Out)', price: 700, depositPaid: 0,
+              status: 'Washing', paid: false, payMethod: '', payRef: '',
+              createdAt: new Date(Date.now() - 1800000).toISOString(), updatedAt: new Date(Date.now() - 1800000).toISOString()
+            },
+            {
+              id: 'CW-202', plate: 'KCY 889M', phone: '0720554433', staff: 'Brian',
+              type: 'Saloon', service: 'Full Wash (In & Out)', price: 500, depositPaid: 0,
+              status: 'Ready', paid: false, payMethod: '', payRef: '',
+              createdAt: new Date(Date.now() - 3600000).toISOString(), updatedAt: new Date(Date.now() - 3600000).toISOString()
+            },
+            {
+              id: 'CW-201', plate: 'KMFJ 214Z', phone: '', staff: 'Dennis',
+              type: 'Boda Boda', service: 'Body Wash', price: 150, depositPaid: 0,
+              status: 'Completed', paid: true, payMethod: 'Cash', payRef: '',
+              createdAt: new Date(Date.now() - 7200000).toISOString(), updatedAt: new Date(Date.now() - 7200000).toISOString()
+            }
+          ],
+          payments: [
+            {
+              id: 'PAY-3', orderId: 'CP-104', orderType: 'carpet', label: 'Grace Kerubo',
+              type: 'Deposit', amount: 1000, method: 'Pochi La Biashara', ref: 'SLK91XY001',
+              createdAt: new Date(Date.now() - 86400000 * 1.1).toISOString()
+            },
+            {
+              id: 'PAY-2', orderId: 'CW-201', orderType: 'car', label: 'KMFJ 214Z',
+              type: 'Full Payment', amount: 150, method: 'Cash', ref: '',
+              createdAt: new Date(Date.now() - 7000000).toISOString()
+            },
+            {
+              id: 'PAY-1', orderId: 'CP-101', orderType: 'carpet', label: 'Kevin Ondieki',
+              type: 'Full Payment', amount: 3150, method: 'Pochi La Biashara', ref: 'SLK84AB12C',
+              createdAt: new Date(Date.now() - 86400000 * 1.8).toISOString()
+            }
+          ],
+          expenses: [
+            { id: 'EX-2', category: 'Fuel / Delivery', amount: 400, note: 'Boda fuel for Mwembe & Milimani pickups', createdAt: new Date(Date.now() - 3600000 * 3).toISOString() },
+            { id: 'EX-1', category: 'Detergent / Soap', amount: 650, note: 'Carpet shampoo refill', createdAt: new Date(Date.now() - 86400000).toISOString() }
+          ],
+          auditLog: [
+            { id: 'AUD-3', category: 'Payment', action: 'Deposit Recorded', details: 'CP-104 (Grace Kerubo): KSh 1,000 via Pochi La Biashara (Ref: SLK91XY001)', refId: 'CP-104', createdAt: new Date(Date.now() - 86400000 * 1.1).toISOString() },
+            { id: 'AUD-2', category: 'Payment', action: 'Full Payment Recorded', details: 'CP-101 (Kevin Ondieki): KSh 3,150 via Pochi La Biashara (Ref: SLK84AB12C)', refId: 'CP-101', createdAt: new Date(Date.now() - 86400000 * 1.8).toISOString() },
+            { id: 'AUD-1', category: 'Rate Change', action: 'Initial Rate Set', details: 'Carpet rate set to KSh 45/ft² · Pochi La Biashara: 0721241323', refId: '', createdAt: t1 }
+          ]
+        };
+      }
+
+      let state = loadState();
+      let activeTab = 'carpets';
+      let activeSumSub = 'statement';
+      let carpetFilter = 'All';
+      let carFilter = 'All';
+      let auditFilter = 'All';
+      let activeMsgOrder = null;
+      let activePayTarget = null;
+      let activeReceiptText = '';
+      let confirmCallback = null;
+      let revenueChartInstance = null;
+      let statusChartInstance = null;
+      let syncChannel = null;
+
+      try {
+        if (typeof BroadcastChannel !== 'undefined') {
+          syncChannel = new BroadcastChannel('shinecity_sync_v3');
+          syncChannel.onmessage = () => {
+            state = loadState();
+            renderAll();
+          };
+        }
+      } catch (e) { /* ignore */ }
+
+      window.addEventListener('storage', (e) => {
+        if (e.key === STORAGE_KEY) {
+          state = loadState();
+          renderAll();
+          showToast('Synced latest changes from another tab');
+        }
+      });
+
+      function ensureSchema(data) {
+        (Array.isArray(data?.carpets) ? data.carpets : []).forEach(c => { c.area = Number(c.area) || 0; c.rate = Number(c.rate) || 0; c.total = Number(c.total) || 0; c.pieces = c.pieces || []; });
+        const mergedSettings = {
+          ...JSON.parse(JSON.stringify(DEFAULT_SETTINGS)),
+          ...(data.settings || {})
+        };
+        if (!mergedSettings.carPrices || typeof mergedSettings.carPrices !== 'object') {
+          mergedSettings.carPrices = JSON.parse(JSON.stringify(DEFAULT_CAR_PRICES));
+        } else {
+          Object.keys(DEFAULT_CAR_PRICES).forEach(vt => {
+            mergedSettings.carPrices[vt] = { ...DEFAULT_CAR_PRICES[vt], ...(mergedSettings.carPrices[vt] || {}) };
+          });
+        }
+        return {
+          settings: mergedSettings,
+          nextCarpetNum: Number(data.nextCarpetNum) || 105,
+          nextCarNum: Number(data.nextCarNum) || 204,
+          nextExpenseNum: Number(data.nextExpenseNum) || 1,
+          nextPayNum: Number(data.nextPayNum) || 1,
+          nextAuditNum: Number(data.nextAuditNum) || 1,
+          carpets: (Array.isArray(data.carpets) ? data.carpets : []).map(c => ({ depositPaid: 0, ...c })),
+          cars: (Array.isArray(data.cars) ? data.cars : []).map(v => ({ depositPaid: 0, staff: '', ...v })),
+          payments: Array.isArray(data.payments) ? data.payments : [],
+          expenses: Array.isArray(data.expenses) ? data.expenses : [],
+          auditLog: Array.isArray(data.auditLog) ? data.auditLog : []
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('kisii_shinecity_data_v2') || localStorage.getItem('kisii_shinecity_data_v1');
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') return ensureSchema(parsed);
+          }
+        } catch (e) {
+          try { localStorage.setItem(STORAGE_KEY + '_damaged', localStorage.getItem(STORAGE_KEY)); } catch (_) {}
+        }
+        return { ...getSampleData(), carpets: [], cars: [], payments: [], expenses: [], auditLog: [], nextCarpetNum: 101, nextCarNum: 201, nextExpenseNum: 1, nextPayNum: 1, nextAuditNum: 1 };
+      }
+
+      function saveState() {
+        try {
+          auditDiff();
+          if (state.auditLog.length > 3000) state.auditLog.length = 3000;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          if (syncChannel) syncChannel.postMessage({ updatedAt: Date.now() });
+        } catch (e) { setTimeout(() => showToast('NOT SAVED: storage is full or blocked. Export a backup now.'), 0); }
+      }
+
+      function addAudit(category, action, details, refId = '') {
+        state.auditLog.unshift({
+          id: 'AUD-' + state.nextAuditNum++,
+          category,
+          action,
+          user: currentUser || 'System',
+          details,
+          refId,
+          createdAt: new Date().toISOString()
+        });
+      }
+
+      function getSnapshots() {
+        try {
+          const raw = localStorage.getItem(SNAPSHOTS_KEY);
+          return raw ? JSON.parse(raw) : [];
+        } catch (e) { return []; }
+      }
+
+      function createBackupSnapshot(reason = 'Manual') {
+        const snaps = getSnapshots();
+        const ts = new Date().toISOString();
+        snaps.unshift({
+          id: 'SNAP-' + Date.now(),
+          createdAt: ts,
+          reason,
+          counts: `${state.carpets.length} carpets · ${state.cars.length} cars · ${state.payments.length} payments`,
+          data: state
+        });
+        const trimmed = snaps.slice(0, MAX_SNAPSHOTS);
+        try { localStorage.setItem(SNAPSHOTS_KEY, JSON.stringify(trimmed)); } catch (e) { /* storage full */ }
+        state.settings.lastBackupAt = ts;
+        addAudit('Backup', `${reason} Backup Saved`, `Snapshot saved (${state.carpets.length} carpets, ${state.cars.length} cars, ${state.payments.length} payments)`);
+        saveState();
+      }
+
+      function checkAutoBackup() {
+        const freq = state.settings.backupFrequency || 'off';
+        if (freq === 'off') return;
+        const last = state.settings.lastBackupAt ? new Date(state.settings.lastBackupAt).getTime() : 0;
+        const diffDays = (Date.now() - last) / 86400000;
+        const needed = (freq === 'daily' && diffDays >= 1) || (freq === 'weekly' && diffDays >= 7) || (freq === 'monthly' && diffDays >= 30);
+        if (needed || !last) {
+          createBackupSnapshot(`Auto (${freq})`);
+        }
+      }
+
+      // two devices can issue the same ID for different records: rename the incoming one so neither is lost
+      function remapConflicts(inc) {
+        const tag = '-M' + Date.now().toString(36), ids = {};
+        for (const key of ['carpets', 'cars', 'expenses', 'payments', 'auditLog']) {
+          const mine = new Map((state[key] || []).map(x => [x.id, x]));
+          (inc[key] || []).forEach(x => {
+            if (ids[x.orderId]) x.orderId = ids[x.orderId];
+            const cur = mine.get(x.id);
+            if (cur && cur.createdAt !== x.createdAt) { if (key === 'carpets' || key === 'cars') ids[x.id] = x.id + tag; x.id += tag; }
+          });
+        }
+        return inc;
+      }
+
+      function mergeArraysById(existingArr, incomingArr, tsField = 'updatedAt') {
+        const map = new Map();
+        (existingArr || []).forEach(item => map.set(item.id, item));
+        (incomingArr || []).forEach(item => {
+          if (!item || !item.id) return;
+          if (!map.has(item.id)) {
+            map.set(item.id, item);
+          } else {
+            const cur = map.get(item.id);
+            const curTs = new Date(cur[tsField] || cur.createdAt || 0).getTime();
+            const incTs = new Date(item[tsField] || item.createdAt || 0).getTime();
+            if (incTs > curTs) map.set(item.id, item);
+          }
+        });
+        return Array.from(map.values()).sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+      }
+
+      function fmtNum(n) { return Number(n || 0).toLocaleString('en-KE'); }
+
+      const isOut = p => p.type === 'Reversal' || p.type === 'Refund';
+
+      // money still held for an order, per method, since its last reversal
+      function netByMethod(id) {
+        const net = {};
+        for (const p of [...state.payments].reverse()) {
+          if (p.orderId !== id) continue;
+          if (p.type === 'Reversal') Object.keys(net).forEach(k => delete net[k]);
+          else net[p.method] = (net[p.method] || 0) + (isOut(p) ? -p.amount : p.amount);
+        }
+        return net;
+      }
+
+      // imported orders can hold money the ledger never recorded: add it, dated to the order
+      function backfill(item, itemHeld) {
+        const missing = itemHeld - Object.values(netByMethod(item.id)).reduce((a, b) => a + b, 0);
+        if (missing <= 0) return;
+        state.payments.unshift({ id: 'PAY-' + state.nextPayNum++, orderId: item.id, orderType: item.plate ? 'car' : 'carpet', label: item.plate || item.name, type: item.paid ? 'Full Payment' : 'Deposit', amount: missing, method: item.payMethod || 'Adjustment', ref: item.payRef || '', createdAt: item.createdAt });
+        addAudit('Payment', 'Imported Payment Added', `${item.id}: KSh ${fmtNum(missing)}`, item.id);
+      }
+
+      function reconcilePaid(item, oldTotal, newTotal) {
+        backfill(item, item.paid ? oldTotal : Number(item.depositPaid) || 0);
+        const recorded = Object.values(netByMethod(item.id)).reduce((a, b) => a + b, 0);
+        const held = recorded;
+        if (held <= 0) return;
+        item.paid = held >= newTotal;
+        item.depositPaid = Math.min(held, newTotal);
+        const excess = held - newTotal;
+        if (excess <= 0) return;
+        addAudit('Payment', 'Refund Due', `${item.id}: KSh ${fmtNum(excess)} overpaid`, item.id);
+        if (!isOwner()) return;
+        openConfirm('Refund due', `${item.id} is overpaid by KSh ${fmtNum(excess)}. Confirm only once you have refunded the customer; it will be taken off today's cash.`, () => {
+          let left = excess;
+          Object.entries(netByMethod(item.id)).forEach(([method, amt]) => {
+            const part = Math.min(left, amt);
+            if (part <= 0) return;
+            left -= part;
+            state.payments.unshift({ id: 'PAY-' + state.nextPayNum++, orderId: item.id, orderType: item.plate ? 'car' : 'carpet', label: item.plate || item.name, type: 'Refund', amount: part, method, ref: '', createdAt: new Date().toISOString() });
+          });
+          addAudit('Payment', 'Refund Recorded', `${item.id}: KSh ${fmtNum(excess)}`, item.id);
+          saveState(); renderAll();
+        });
+      }
+
+      function getCollected(item, total) {
+        if (item.paid) return total;
+        return Math.min(total, Number(item.depositPaid) || 0);
+      }
+
+      function getBalance(item, total) {
+        return Math.max(0, total - getCollected(item, total));
+      }
+
+      function normalizePhoneKE(phone) {
+        const digits = String(phone || '').replace(/\D/g, '');
+        if (!digits) return '';
+        if (/^\s*\+/.test(phone)) return digits;
+        if (digits.startsWith('254')) return digits;
+        if (digits.startsWith('0') && digits.length >= 9) return '254' + digits.slice(1);
+        if (digits.length === 9 && (digits.startsWith('7') || digits.startsWith('1'))) return '254' + digits;
+        return digits;
+      }
+
+      function isValidPhone(phone) {
+        const digits = String(phone || '').replace(/\D/g, '');
+        if (/^\s*\+/.test(phone) && digits.length >= 8 && digits.length <= 15) return true;
+        if (digits.length < 9 || digits.length > 13) return false;
+        return /^(0[17]\d{8}|254[17]\d{8}|[17]\d{8})$/.test(digits);
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      function inDateRange(iso, mode) {
+        if (!mode || mode === 'all') return true;
+        const d = new Date(iso);
+        if (isNaN(d.getTime())) return true;
+        const now = new Date();
+        if (mode === 'today') {
+          return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
+        }
+        if (mode === 'week') {
+          const diffDays = (now.getTime() - d.getTime()) / 86400000;
+          return diffDays >= 0 && diffDays <= 7;
+        }
+        if (mode === 'month') {
+          return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth();
+        }
+        return true;
+      }
+
+      function timeAgo(iso) {
+        const diffMs = Date.now() - new Date(iso).getTime();
+        const mins = Math.max(0, Math.floor(diffMs / 60000));
+        if (mins < 60) return mins <= 1 ? 'Just now' : mins + 'm ago';
+        const hrs = Math.floor(mins / 60);
+        if (hrs < 24) return hrs + 'h ago';
+        const days = Math.floor(hrs / 24);
+        return days === 1 ? 'Yesterday' : days + 'd ago';
+      }
+
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.remove('hidden');
+        clearTimeout(t._timer);
+        t._timer = setTimeout(() => t.classList.add('hidden'), 2600);
+      }
+
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+        } else fallbackCopy(text, successMsg);
+      }
+
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showToast(successMsg); } catch (e) { showToast('Select text to copy'); }
+        document.body.removeChild(ta);
+      }
+
+      function openConfirm(title, body, onOk) {
+        document.getElementById('confirmTitle').textContent = title;
+        document.getElementById('confirmBody').textContent = body;
+        confirmCallback = onOk;
+        document.getElementById('confirmModal').classList.remove('hidden');
+      }
+
+      function closeAllModals() {
+        ['carpetModal', 'carModal', 'paymentModal', 'expenseModal', 'receiptModal', 'msgModal', 'confirmModal'].forEach(id => {
+          document.getElementById(id).classList.add('hidden');
+        });
+      }
+
+      function fillTemplate(tpl, order) {
+        const bal = getBalance(order, order.total);
+        return String(tpl || '')
+          .replace(/{business}/g, state.settings.businessName)
+          .replace(/{name}/g, order.name || 'Customer')
+          .replace(/{orderId}/g, order.id)
+          .replace(/{area}/g, order.area != null ? Number(order.area.toFixed(2)) : '')
+          .replace(/{total}/g, fmtNum(order.total))
+          .replace(/{balance}/g, fmtNum(bal))
+          .replace(/{pochi}/g, state.settings.pochiNumber);
+      }
+
+      function openMessageModal(order, defaultType) {
+        activeMsgOrder = order;
+        const isCar = order.isCar === true;
+        document.getElementById('msgModalTitle').textContent = isCar ? 'Car Wash Message' : 'Send Client Message';
+        document.getElementById('msgModalRecipient').textContent = (order.name || order.plate || 'Client') + ' · ' + (order.phone || 'No phone number');
+
+        const confirmBtn = document.getElementById('btnTplConfirm');
+        const readyBtn = document.getElementById('btnTplReady');
+        if (isCar) {
+          confirmBtn.classList.add('hidden');
+          readyBtn.classList.add('hidden');
+          const bal = getBalance(order, order.price);
+          document.getElementById('msgText').value =
+            `Hello from ${state.settings.businessName}! Your vehicle (${order.plate} - ${order.service}) is clean and READY for pickup. Balance due: KSh ${fmtNum(bal)}. Pay via Pochi La Biashara: ${state.settings.pochiNumber}. Thank you!`;
+        } else {
+          confirmBtn.classList.remove('hidden');
+          readyBtn.classList.remove('hidden');
+          const tpl = defaultType === 'ready' ? state.settings.tplReady : state.settings.tplConfirm;
+          document.getElementById('msgText').value = fillTemplate(tpl, order);
+        }
+        updateMsgLinks();
+        document.getElementById('msgModal').classList.remove('hidden');
+        lucide.createIcons();
+      }
+
+      function updateMsgLinks() {
+        const text = document.getElementById('msgText').value || '';
+        const phoneDigits = normalizePhoneKE(activeMsgOrder ? activeMsgOrder.phone : '');
+        const cleanSmsPhone = phoneDigits ? '+' + phoneDigits : '';
+        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent || '');
+        const smsSep = isIOS ? '&body=' : '?body=';
+        document.getElementById('btnSendWhatsApp').href = phoneDigits
+          ? 'https://wa.me/' + phoneDigits + '?text=' + encodeURIComponent(text)
+          : 'https://wa.me/?text=' + encodeURIComponent(text);
+        document.getElementById('btnSendSMS').href = cleanSmsPhone
+          ? 'sms:' + cleanSmsPhone + smsSep + encodeURIComponent(text)
+          : 'sms:' + smsSep + encodeURIComponent(text);
+      }
+
+      function updateStaffDatalist() {
+        const names = new Set();
+        state.carpets.forEach(c => { if (c.staff && c.staff.trim()) names.add(c.staff.trim()); });
+        state.cars.forEach(v => { if (v.staff && v.staff.trim()) names.add(v.staff.trim()); });
+        document.getElementById('staffSuggestions').innerHTML = Array.from(names).sort().map(n => `<option value="${escapeHtml(n)}"></option>`).join('');
+      }
+
+      // ==================== PAYMENT MODAL ====================
+      function syncPaymentModalFields() {
+        const type = document.getElementById('payType').value;
+        const isDeposit = type === 'Deposit';
+        document.getElementById('payAmountWrap').classList.toggle('hidden', !isDeposit);
+        document.getElementById('payDepositErr').classList.add('hidden');
+        const btn = document.getElementById('btnSavePayment');
+        if (isDeposit) btn.textContent = 'Record Deposit';
+        else if (activePayTarget && activePayTarget.hasDeposit) btn.textContent = 'Settle Full Balance';
+        else btn.textContent = 'Record Full Payment';
+      }
+
+      function openPaymentModal(type, item) {
+        const total = type === 'carpet' ? item.total : item.price;
+        const dep = Number(item.depositPaid) || 0;
+        const bal = getBalance(item, total);
+        activePayTarget = { type, id: item.id, total, hasDeposit: dep > 0 && !item.paid };
+
+        document.getElementById('payModalSubtitle').textContent = `${item.id} · ${type === 'carpet' ? item.name : item.plate}`;
+        document.getElementById('payTotalText').textContent = 'KSh ' + fmtNum(total);
+        document.getElementById('payDepositPaidText').textContent = 'KSh ' + fmtNum(dep);
+        document.getElementById('payBalanceText').textContent = 'KSh ' + fmtNum(bal);
+        document.getElementById('payMethod').value = item.payMethod || 'Pochi La Biashara';
+        document.getElementById('payRef').value = '';
+        document.getElementById('payDepositAmount').value = '';
+        document.getElementById('payDepositErr').classList.add('hidden');
+
+        // If already has a deposit or is paid, don't allow another partial deposit (only settle full balance or reverse)
+        const payTypeWrap = document.getElementById('payTypeWrap');
+        const payTypeSel = document.getElementById('payType');
+        if (item.paid) {
+          payTypeWrap.classList.add('hidden');
+          document.getElementById('btnSavePayment').classList.add('hidden');
+        } else if (dep > 0) {
+          payTypeWrap.classList.add('hidden');
+          payTypeSel.value = 'Full Payment';
+          document.getElementById('btnSavePayment').classList.remove('hidden');
+        } else {
+          payTypeWrap.classList.remove('hidden');
+          payTypeSel.value = 'Full Payment';
+          document.getElementById('btnSavePayment').classList.remove('hidden');
+        }
+        document.getElementById('btnReversePayment').classList.toggle('hidden', !item.paid && dep <= 0);
+        syncPaymentModalFields();
+        document.getElementById('paymentModal').classList.remove('hidden');
+        lucide.createIcons();
+      }
+
+      // ==================== RECEIPT MODAL ====================
+      function openReceiptModal(type, item) {
+        const total = type === 'carpet' ? item.total : item.price;
+        const dep = Number(item.depositPaid) || 0;
+        const bal = getBalance(item, total);
+        document.getElementById('recBizName').textContent = state.settings.businessName;
+        document.getElementById('recPochi').textContent = state.settings.pochiNumber;
+        document.getElementById('recOrderMeta').textContent = `${item.id} · ${new Date(item.createdAt).toLocaleString('en-KE')}`;
+        const details = document.getElementById('recDetails');
+        let textLines = [state.settings.businessName, `Receipt: ${item.id}`, `Date: ${new Date(item.createdAt).toLocaleString('en-KE')}`];
+
+        if (type === 'carpet') {
+          const pieceText = (item.pieces || []).map(p => `${p.length}×${p.width}ft`).join(', ');
+          details.innerHTML = `
+            <div class="flex justify-between gap-2"><span class="text-slate-500">Client</span><span class="font-semibold text-right">${escapeHtml(item.name)}</span></div>
+            <div class="flex justify-between gap-2"><span class="text-slate-500">Phone</span><span class="font-semibold text-right">${escapeHtml(item.phone)}</span></div>
+            <div class="flex justify-between gap-2"><span class="text-slate-500">Location</span><span class="font-semibold text-right">${escapeHtml(item.location)}</span></div>
+            ${item.staff ? `<div class="flex justify-between gap-2"><span class="text-slate-500">Handled By</span><span class="font-semibold text-right">${escapeHtml(item.staff)}</span></div>` : ''}
+            <div class="flex justify-between gap-2"><span class="text-slate-500">Sizes</span><span class="font-semibold text-right">${escapeHtml(pieceText)}</span></div>
+            <div class="flex justify-between gap-2"><span class="text-slate-500">Total Area</span><span class="font-semibold text-right">${Number(item.area.toFixed(2))} ft²</span></div>
+            <div class="flex justify-between gap-2"><span class="text-slate-500">Rate</span><span class="font-semibold text-right">KSh ${fmtNum(item.rate)}/ft²</span></div>
+            <div class="flex justify-between gap-2"><span class="text-slate-500">Order Status</span><span class="font-semibold text-right">${escapeHtml(item.status)}</span></div>
+          `;
+          textLines.push(`Client: ${item.name} (${item.phone})`, `Location: ${item.location}`);
+          if (item.staff) textLines.push(`Staff Ref: ${item.staff}`);
+          textLines.push(`Sizes: ${pieceText} (${Number(item.area.toFixed(2))} ft²)`, `Rate: KSh ${fmtNum(item.rate)}/ft²`, `Total: KSh ${fmtNum(total)}`);
+        } else {
+          details.innerHTML = `
+            <div class="flex justify-between gap-2"><span class="text-slate-500">Plate</span><span class="font-semibold text-right">${escapeHtml(item.plate)}</span></div>
+            <div class="flex justify-between gap-2"><span class="text-slate-500">Vehicle</span><span class="font-semibold text-right">${escapeHtml(item.type)}</span></div>
+            <div class="flex justify-between gap-2"><span class="text-slate-500">Service</span><span class="font-semibold text-right">${escapeHtml(item.service)}</span></div>
+            ${item.staff ? `<div class="flex justify-between gap-2"><span class="text-slate-500">Washed By</span><span class="font-semibold text-right">${escapeHtml(item.staff)}</span></div>` : ''}
+            ${item.phone ? `<div class="flex justify-between gap-2"><span class="text-slate-500">Phone</span><span class="font-semibold text-right">${escapeHtml(item.phone)}</span></div>` : ''}
+            <div class="flex justify-between gap-2"><span class="text-slate-500">Wash Status</span><span class="font-semibold text-right">${escapeHtml(item.status)}</span></div>
+          `;
+          textLines.push(`Vehicle: ${item.plate} (${item.type})`, `Service: ${item.service}`);
+          if (item.staff) textLines.push(`Staff Ref: ${item.staff}`);
+          textLines.push(`Total: KSh ${fmtNum(total)}`);
+        }
+
+        document.getElementById('recTotal').textContent = 'KSh ' + fmtNum(total);
+        const depRow = document.getElementById('recDepositRow');
+        const balRow = document.getElementById('recBalanceRow');
+        if (dep > 0 && !item.paid) {
+          depRow.classList.remove('hidden');
+          balRow.classList.remove('hidden');
+          document.getElementById('recDepositAmt').textContent = 'KSh ' + fmtNum(dep);
+          document.getElementById('recBalanceAmt').textContent = 'KSh ' + fmtNum(bal);
+          textLines.push(`Deposit Paid: KSh ${fmtNum(dep)}`, `Balance Due: KSh ${fmtNum(bal)}`);
+        } else {
+          depRow.classList.add('hidden');
+          balRow.classList.add('hidden');
+        }
+
+        const stamp = document.getElementById('recPaidStamp');
+        if (item.paid) {
+          stamp.textContent = `PAID (${item.payMethod || 'Paid'})`;
+          stamp.className = 'text-xs font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+        } else if (dep > 0) {
+          stamp.textContent = 'DEPOSIT PAID';
+          stamp.className = 'text-xs font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800';
+        } else {
+          stamp.textContent = 'UNPAID';
+          stamp.className = 'text-xs font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700';
+        }
+
+        const refEl = document.getElementById('recPayRef');
+        if ((item.paid || dep > 0) && item.payRef) {
+          refEl.textContent = `Ref / M-Pesa Code: ${item.payRef}`;
+          refEl.classList.remove('hidden');
+          textLines.push(`Payment Ref: ${item.payRef}`);
+        } else {
+          refEl.classList.add('hidden');
+        }
+        textLines.push(`Status: ${item.paid ? 'PAID' : dep > 0 ? 'DEPOSIT PAID' : 'UNPAID'}`, `Pochi La Biashara: ${state.settings.pochiNumber}`);
+        activeReceiptText = textLines.join('\n');
+        document.getElementById('receiptModal').classList.remove('hidden');
+        lucide.createIcons();
+      }
+
+      // ==================== RENDERING ====================
+      function renderAll() {
+        renderHeader();
+        updateStaffDatalist();
+        renderCarpets();
+        renderCars();
+        if (activeTab === 'summary') renderSummary();
+        if (activeTab === 'settings') populateSettings();
+      }
+
+      function renderHeader() {
+        document.getElementById('headerBusinessName').textContent = state.settings.businessName;
+        document.getElementById('headerRate').textContent = 'KSh ' + fmtNum(state.settings.carpetRate) + '/ft²';
+        document.getElementById('headerPochi').textContent = state.settings.pochiNumber;
+      }
+
+      function switchTab(tab) {
+        activeTab = tab;
+        ['carpets', 'carwash', 'summary', 'settings'].forEach(t => {
+          document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
+        });
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          const isActive = btn.dataset.tab === tab;
+          btn.className = 'nav-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold transition flex items-center gap-1.5 ' +
+            (isActive ? 'bg-white text-sky-800 shadow-sm' : 'text-sky-100 hover:bg-sky-700');
+        });
+        document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
+          const isActive = btn.dataset.tab === tab;
+          btn.className = 'nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold transition ' +
+            (isActive ? 'tab-active' : 'text-slate-500 hover:bg-slate-50');
+        });
+        if (tab === 'summary') renderSummary();
+        if (tab === 'settings') populateSettings();
+        lucide.createIcons();
+      }
+
+      function switchSumSub(sub) {
+        activeSumSub = sub;
+        ['statement', 'payments', 'expenses', 'audit'].forEach(s => {
+          document.getElementById('sub-' + s).classList.toggle('hidden', s !== sub);
+        });
+        document.querySelectorAll('.sum-sub-btn').forEach(btn => {
+          btn.className = btn.dataset.sub === sub
+            ? 'sum-sub-btn px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition bg-slate-900 text-white'
+            : 'sum-sub-btn px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition bg-white text-slate-600 border border-slate-200';
+        });
+        renderSummary();
+      }
+
+      function getStatusBadgeClass(status) {
+        switch (status) {
+          case 'Picked Up': return 'bg-slate-100 text-slate-700';
+          case 'Washing': return 'bg-sky-100 text-sky-800';
+          case 'Ready': return 'bg-amber-100 text-amber-800';
+          case 'Delivered':
+          case 'Completed': return 'bg-emerald-100 text-emerald-800';
+          default: return 'bg-slate-100 text-slate-700';
+        }
+      }
+
+      function getPayBadgeHtml(action, item, total) {
+        const dep = Number(item.depositPaid) || 0;
+        const bal = getBalance(item, total);
+        if (item.paid) {
+          const label = `✓ Paid${item.payMethod === 'Cash' ? ' (Cash)' : item.payRef ? ' · ' + escapeHtml(item.payRef) : ''}`;
+          return `<button data-action="${action}" data-id="${escapeHtml(item.id)}" class="text-[11px] font-bold px-2 py-0.5 rounded-full transition bg-emerald-600 text-white hover:bg-emerald-700">${label}</button>`;
+        }
+        if (dep > 0) {
+          return `<button data-action="${action}" data-id="${escapeHtml(item.id)}" class="text-[11px] font-bold px-2 py-0.5 rounded-full transition bg-amber-100 text-amber-800 border border-amber-300 hover:bg-amber-200">Deposit KSh ${fmtNum(dep)} · Bal ${fmtNum(bal)}</button>`;
+        }
+        return `<button data-action="${action}" data-id="${escapeHtml(item.id)}" class="text-[11px] font-bold px-2 py-0.5 rounded-full transition bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100">Unpaid</button>`;
+      }
+
+      function renderCarpets() {
+        const q = (document.getElementById('carpetSearch').value || '').toLowerCase().trim();
+        const dateMode = document.getElementById('carpetDateFilter').value;
+        const dateFiltered = state.carpets.filter(c => inDateRange(c.createdAt, dateMode));
+        const filtered = dateFiltered.filter(c => {
+          if (carpetFilter !== 'All' && c.status !== carpetFilter) return false;
+          if (!q) return true;
+          return [c.id, c.name, c.phone, c.location, c.notes, c.staff, c.schedule, c.payRef].some(v => String(v || '').toLowerCase().includes(q));
+        });
+
+        document.getElementById('kpiCarpetActive').textContent = dateFiltered.filter(c => c.status !== 'Delivered').length;
+        document.getElementById('kpiCarpetReady').textContent = dateFiltered.filter(c => c.status === 'Ready').length;
+        document.getElementById('kpiCarpetPaid').textContent = fmtNum(dateFiltered.reduce((s, c) => s + getCollected(c, c.total), 0));
+        document.getElementById('kpiCarpetUnpaid').textContent = fmtNum(dateFiltered.reduce((s, c) => s + getBalance(c, c.total), 0));
+
+        const list = document.getElementById('carpetList');
+        if (!filtered.length) {
+          list.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center border border-dashed border-slate-300 text-slate-500 text-sm">No carpet orders match your filter. Tap <strong>New Carpet Order</strong> to add one.</div>`;
+          return;
+        }
+
+        const statuses = ['Picked Up', 'Washing', 'Ready', 'Delivered'];
+        list.innerHTML = filtered.map(c => {
+          const pieceText = (c.pieces || []).map(p => `${p.length}×${p.width}ft`).join(', ');
+          const idx = statuses.indexOf(c.status);
+          const prevStatus = idx > 0 ? statuses[idx - 1] : null;
+          const nextStatus = idx >= 0 && idx < statuses.length - 1 ? statuses[idx + 1] : null;
+          return `
+            <article class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex items-center flex-wrap gap-1.5">
+                    <span class="text-xs font-bold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-md">${escapeHtml(c.id)}</span>
+                    <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full ${getStatusBadgeClass(c.status)}">${escapeHtml(c.status)}</span>
+                    ${getPayBadgeHtml('pay-carpet', c, c.total)}
+                  </div>
+                  <h3 class="text-base font-bold text-slate-900 mt-1.5 truncate">${escapeHtml(c.name)}</h3>
+                  <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 mt-0.5">
+                    <span class="flex items-center gap-1"><i data-lucide="phone" class="w-3.5 h-3.5"></i> ${escapeHtml(c.phone)}</span>
+                    <span class="flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> ${escapeHtml(c.location)}</span>
+                    <span>${timeAgo(c.createdAt)}</span>
+                  </div>
+                  ${(c.staff || c.schedule) ? `
+                    <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-sky-700 mt-1">
+                      ${c.staff ? `<span class="flex items-center gap-1 font-semibold"><i data-lucide="user-check" class="w-3 h-3"></i> Staff: ${escapeHtml(c.staff)}</span>` : ''}
+                      ${c.schedule ? `<span class="flex items-center gap-1"><i data-lucide="clock" class="w-3 h-3"></i> ${escapeHtml(c.schedule)}</span>` : ''}
+                    </div>` : ''}
+                </div>
+                <div class="text-right shrink-0">
+                  <p class="text-lg font-extrabold text-slate-900">KSh ${fmtNum(c.total)}</p>
+                  <p class="text-[11px] text-slate-500">${Number(c.area.toFixed(1))} ft² · @${fmtNum(c.rate)}</p>
+                  <p class="text-[10px] text-slate-400">${escapeHtml(pieceText)}</p>
+                </div>
+              </div>
+
+              ${c.notes ? `<p class="text-xs text-slate-600 bg-slate-50 rounded-xl px-3 py-1.5">${escapeHtml(c.notes)}</p>` : ''}
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  ${prevStatus ? `
+                    <button data-action="move-carpet" data-id="${escapeHtml(c.id)}" data-next="${prevStatus}" title="Back to ${prevStatus}"
+                      class="p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 transition">
+                      <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                    </button>
+                  ` : ''}
+                  ${nextStatus ? `
+                    <button data-action="move-carpet" data-id="${escapeHtml(c.id)}" data-next="${nextStatus}"
+                      class="text-xs font-semibold px-3 py-1.5 rounded-xl transition flex items-center gap-1 ${nextStatus === 'Ready' ? 'bg-amber-500 hover:bg-amber-600 text-white' : 'bg-slate-900 hover:bg-slate-800 text-white'}">
+                      <i data-lucide="${nextStatus === 'Ready' ? 'bell-ring' : 'arrow-right'}" class="w-3.5 h-3.5"></i>
+                      Mark ${nextStatus}
+                    </button>
+                  ` : ''}
+                  <button data-action="msg-carpet" data-id="${escapeHtml(c.id)}"
+                    class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 flex items-center gap-1 transition">
+                    <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> SMS / WA
+                  </button>
+                  <button data-action="receipt-carpet" data-id="${escapeHtml(c.id)}"
+                    class="text-xs font-semibold px-2.5 py-1.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 flex items-center gap-1 transition">
+                    <i data-lucide="receipt" class="w-3.5 h-3.5"></i> Receipt
+                  </button>
+                </div>
+                <div class="flex items-center gap-1">
+                  <button data-action="edit-carpet" data-id="${escapeHtml(c.id)}" title="Edit"
+                    class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-800 transition">
+                    <i data-lucide="pencil" class="w-4 h-4"></i>
+                  </button>
+                  <button data-action="delete-carpet" data-id="${escapeHtml(c.id)}" title="Delete"
+                    class="p-1.5 rounded-lg text-slate-400 hover:bg-rose-50 hover:text-rose-600 transition">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+        lucide.createIcons();
+      }
+
+      function renderCars() {
+        const q = (document.getElementById('carSearch').value || '').toLowerCase().trim();
+        const dateMode = document.getElementById('carDateFilter').value;
+        const dateFiltered = state.cars.filter(v => inDateRange(v.createdAt, dateMode));
+        const filtered = dateFiltered.filter(v => {
+          if (carFilter !== 'All' && v.status !== carFilter) return false;
+          if (!q) return true;
+          return [v.id, v.plate, v.phone, v.staff, v.type, v.service, v.payRef].some(x => String(x || '').toLowerCase().includes(q));
+        });
+
+        document.getElementById('kpiCarTotal').textContent = dateFiltered.length;
+        document.getElementById('kpiCarActive').textContent = dateFiltered.filter(v => v.status !== 'Completed').length;
+        document.getElementById('kpiCarPaid').textContent = fmtNum(dateFiltered.reduce((s, v) => s + getCollected(v, v.price), 0));
+        document.getElementById('kpiCarUnpaid').textContent = fmtNum(dateFiltered.reduce((s, v) => s + getBalance(v, v.price), 0));
+
+        const list = document.getElementById('carList');
+        if (!filtered.length) {
+          list.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center border border-dashed border-slate-300 text-slate-500 text-sm">No vehicles logged yet. Tap <strong>Log Vehicle</strong> to add one.</div>`;
+          return;
+        }
+
+        const statuses = ['Washing', 'Ready', 'Completed'];
+        list.innerHTML = filtered.map(v => {
+          const idx = statuses.indexOf(v.status);
+          const prevStatus = idx > 0 ? statuses[idx - 1] : null;
+          const nextStatus = idx >= 0 && idx < statuses.length - 1 ? statuses[idx + 1] : null;
+          return `
+            <article class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="flex items-center flex-wrap gap-1.5">
+                    <span class="text-xs font-extrabold tracking-wide bg-slate-900 text-amber-300 px-2.5 py-0.5 rounded-md">${escapeHtml(v.plate)}</span>
+                    <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full ${getStatusBadgeClass(v.status)}">${escapeHtml(v.status)}</span>
+                    ${getPayBadgeHtml('pay-car', v, v.price)}
+                  </div>
+                  <p class="text-sm font-bold text-slate-800 mt-1.5">${escapeHtml(v.type)} · ${escapeHtml(v.service)}</p>
+                  <p class="text-xs text-slate-500 mt-0.5">
+                    ${v.staff ? `<span class="text-sky-700 font-semibold">Staff: ${escapeHtml(v.staff)}</span> · ` : ''}${v.phone ? `${escapeHtml(v.phone)} · ` : ''}${timeAgo(v.createdAt)}
+                  </p>
+                </div>
+                <p class="text-lg font-extrabold text-slate-900 shrink-0">KSh ${fmtNum(v.price)}</p>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  ${prevStatus ? `
+                    <button data-action="move-car" data-id="${escapeHtml(v.id)}" data-next="${prevStatus}" title="Back to ${prevStatus}"
+                      class="p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 transition">
+                      <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                    </button>
+                  ` : ''}
+                  ${nextStatus ? `
+                    <button data-action="move-car" data-id="${escapeHtml(v.id)}" data-next="${nextStatus}"
+                      class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white flex items-center gap-1 transition">
+                      <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i> Mark ${nextStatus}
+                    </button>
+                  ` : ''}
+                  ${v.phone ? `
+                    <button data-action="msg-car" data-id="${escapeHtml(v.id)}"
+                      class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 flex items-center gap-1 transition">
+                      <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> Notify
+                    </button>
+                  ` : ''}
+                  <button data-action="receipt-car" data-id="${escapeHtml(v.id)}"
+                    class="text-xs font-semibold px-2.5 py-1.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 flex items-center gap-1 transition">
+                    <i data-lucide="receipt" class="w-3.5 h-3.5"></i> Receipt
+                  </button>
+                </div>
+                <div class="flex items-center gap-1">
+                  <button data-action="edit-car" data-id="${escapeHtml(v.id)}" title="Edit"
+                    class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-800 transition">
+                    <i data-lucide="pencil" class="w-4 h-4"></i>
+                  </button>
+                  <button data-action="delete-car" data-id="${escapeHtml(v.id)}" title="Delete"
+                    class="p-1.5 rounded-lg text-slate-400 hover:bg-rose-50 hover:text-rose-600 transition">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+        lucide.createIcons();
+      }
+
+      function renderSummary() {
+        const mode = document.getElementById('summaryDateFilter').value;
+        const periodMap = { all: 'All Time', today: 'Today', week: 'Last 7 Days', month: 'This Month' };
+        document.getElementById('pnlPeriodLabel').textContent = periodMap[mode] || 'All Time';
+
+        const carpets = state.carpets.filter(c => inDateRange(c.createdAt, mode));
+        const cars = state.cars.filter(v => inDateRange(v.createdAt, mode));
+        const expenses = state.expenses.filter(ex => inDateRange(ex.createdAt, mode));
+        const payments = state.payments.filter(p => inDateRange(p.createdAt, mode));
+
+        const cashOf = t => payments.filter(p => p.orderType === t).reduce((s, p) => s + (isOut(p) ? -1 : 1) * p.amount, 0);
+        const carpetCollected = cashOf('carpet');
+        const carpetBal = carpets.reduce((s, c) => s + getBalance(c, c.total), 0);
+        const carCollected = cashOf('car');
+        const carBal = cars.reduce((s, v) => s + getBalance(v, v.price), 0);
+        const totalCashIn = carpetCollected + carCollected;
+        const totalBal = carpetBal + carBal;
+        const totalExp = expenses.reduce((s, ex) => s + ex.amount, 0);
+        const netProfit = totalCashIn - totalExp;
+        const margin = totalCashIn > 0 ? Math.round((netProfit / totalCashIn) * 100) : 0;
+
+        document.getElementById('sumTotalPaid').textContent = 'KSh ' + fmtNum(totalCashIn);
+        document.getElementById('sumTotalUnpaid').textContent = 'KSh ' + fmtNum(totalBal);
+        document.getElementById('sumTotalExpenses').textContent = 'KSh ' + fmtNum(totalExp);
+        document.getElementById('sumNetProfit').textContent = 'KSh ' + fmtNum(netProfit);
+
+        // Detailed P&L Statement
+        const expByCat = {};
+        expenses.forEach(ex => { expByCat[ex.category] = (expByCat[ex.category] || 0) + ex.amount; });
+        const byMethod = { 'Pochi La Biashara': 0, 'Cash': 0, 'Bank / Other': 0 };
+        payments.forEach(p => {
+          const sign = isOut(p) ? -1 : 1;
+          const m = byMethod[p.method] !== undefined ? p.method : 'Bank / Other';
+          byMethod[m] += sign * p.amount;
+        });
+
+        document.getElementById('pnlBody').innerHTML = `
+          <div class="font-bold text-slate-500 uppercase text-[10px] tracking-wider pt-1">Revenue (Cash Collected)</div>
+          <div class="flex justify-between py-1 border-b border-slate-100"><span>Carpet Cleaning (${carpets.length} orders)</span><span class="font-semibold text-emerald-700">KSh ${fmtNum(carpetCollected)}</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-100"><span>Car Wash (${cars.length} vehicles)</span><span class="font-semibold text-emerald-700">KSh ${fmtNum(carCollected)}</span></div>
+          <div class="flex justify-between py-1.5 font-bold bg-emerald-50/70 px-2 rounded-lg"><span>Total Cash Collected</span><span class="text-emerald-800">KSh ${fmtNum(totalCashIn)}</span></div>
+          <div class="flex justify-between py-1 text-slate-500 px-2"><span>Receivables (Unpaid Balances)</span><span class="font-semibold text-rose-600">KSh ${fmtNum(totalBal)}</span></div>
+
+          <div class="font-bold text-slate-500 uppercase text-[10px] tracking-wider pt-3">By Payment Channel (From Payment Log)</div>
+          ${Object.entries(byMethod).map(([m, amt]) => `<div class="flex justify-between py-1 border-b border-slate-100"><span>${escapeHtml(m)}</span><span class="font-semibold">KSh ${fmtNum(amt)}</span></div>`).join('')}
+
+          <div class="font-bold text-slate-500 uppercase text-[10px] tracking-wider pt-3">Operating Expenses</div>
+          ${Object.keys(expByCat).length ? Object.entries(expByCat).map(([cat, amt]) => `<div class="flex justify-between py-1 border-b border-slate-100"><span>${escapeHtml(cat)}</span><span class="font-semibold text-amber-700">- KSh ${fmtNum(amt)}</span></div>`).join('') : `<p class="text-slate-400 py-1">No expenses recorded in this period.</p>`}
+          <div class="flex justify-between py-1.5 font-bold bg-amber-50/70 px-2 rounded-lg"><span>Total Expenses</span><span class="text-amber-800">- KSh ${fmtNum(totalExp)}</span></div>
+
+          <div class="flex justify-between py-2.5 mt-2 font-extrabold text-sm bg-sky-50 border border-sky-200 px-3 rounded-xl">
+            <span>Net Profit (${margin}% margin)</span>
+            <span class="${netProfit >= 0 ? 'text-sky-800' : 'text-rose-700'}">KSh ${fmtNum(netProfit)}</span>
+          </div>
+        `;
+
+        // Payment History
+        const pq = (document.getElementById('payHistorySearch').value || '').toLowerCase().trim();
+        const pFiltered = payments.filter(p => !pq || [p.id, p.orderId, p.label, p.type, p.method, p.ref].some(v => String(v || '').toLowerCase().includes(pq)));
+        const pList = document.getElementById('paymentHistoryList');
+        pList.innerHTML = pFiltered.length ? pFiltered.map(p => {
+          const isRev = isOut(p);
+          const isDep = p.type === 'Deposit';
+          return `
+            <div class="flex items-center justify-between gap-2 bg-slate-50 rounded-xl px-3 py-2.5 text-xs">
+              <div class="min-w-0">
+                <div class="flex items-center flex-wrap gap-1.5">
+                  <span class="font-bold text-slate-900">${escapeHtml(p.orderId)}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isRev ? 'bg-rose-100 text-rose-700' : isDep ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">${escapeHtml(p.type)}</span>
+                  <span class="text-slate-600 font-medium">${escapeHtml(p.label)}</span>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(p.method)}${p.ref ? ` · Ref: <span class="font-semibold text-slate-700">${escapeHtml(p.ref)}</span>` : ''} · ${new Date(p.createdAt).toLocaleString('en-KE')}</p>
+              </div>
+              <span class="font-extrabold shrink-0 ${isRev ? 'text-rose-600' : 'text-emerald-700'}">${isRev ? '-' : '+'} KSh ${fmtNum(p.amount)}</span>
+            </div>`;
+        }).join('') : `<p class="text-xs text-slate-400 py-4 text-center">No payments recorded in this period.</p>`;
+
+        // Expenses List
+        const expList = document.getElementById('expenseList');
+        expList.innerHTML = expenses.length ? expenses.map(ex => `
+          <div class="flex items-center justify-between gap-2 bg-slate-50 rounded-xl px-3 py-2 text-xs">
+            <div class="min-w-0">
+              <span class="font-bold text-slate-800">${escapeHtml(ex.category)}</span>
+              ${ex.note ? `<span class="text-slate-500"> · ${escapeHtml(ex.note)}</span>` : ''}
+              <span class="block text-[10px] text-slate-400">${timeAgo(ex.createdAt)}</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="font-extrabold text-amber-700">- KSh ${fmtNum(ex.amount)}</span>
+              <button data-action="delete-expense" data-id="${escapeHtml(ex.id)}" class="p-1 text-slate-400 hover:text-rose-600 rounded">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+        `).join('') : `<p class="text-xs text-slate-400 py-3 text-center">No expenses logged for this period.</p>`;
+
+        // Audit Trail List
+        const aFiltered = state.auditLog.filter(a => inDateRange(a.createdAt, document.getElementById('summaryDateFilter').value)).map(a => ({ ...a, details: `${a.details} · by ${a.user || 'unknown'}` })).filter(a => {
+          if (auditFilter === 'All') return true;
+          if (auditFilter === 'Rate Change') return a.category === 'Rate Change' || a.category === 'Settings';
+          if (auditFilter === 'Order') return a.category === 'Order' || a.category === 'Order Edit' || a.category === 'Status';
+          return a.category === auditFilter;
+        });
+        document.getElementById('auditList').innerHTML = aFiltered.length ? aFiltered.map(a => `
+          <div class="bg-slate-50 rounded-xl px-3 py-2 text-xs border-l-4 ${a.category === 'Rate Change' ? 'border-rose-500' : a.category === 'Payment' ? 'border-emerald-500' : a.category === 'Backup' ? 'border-sky-500' : 'border-slate-400'}">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-slate-900">${escapeHtml(a.action)}</span>
+              <span class="text-[10px] font-semibold text-slate-500">${new Date(a.createdAt).toLocaleString('en-KE')}</span>
+            </div>
+            <p class="text-slate-600 mt-0.5">${escapeHtml(a.details)}</p>
+          </div>
+        `).join('') : `<p class="text-xs text-slate-400 py-4 text-center">No audit entries yet.</p>`;
+
+        // Charts (only when P&L sub-tab is visible)
+        if (activeSumSub === 'statement' && typeof Chart !== 'undefined') {
+          const revCtx = document.getElementById('revenueChart').getContext('2d');
+          if (revenueChartInstance) revenueChartInstance.destroy();
+          revenueChartInstance = new Chart(revCtx, {
+            type: 'bar',
+            data: {
+              labels: ['Carpet Cleaning', 'Car Wash'],
+              datasets: [
+                { label: 'Collected (KSh)', data: [carpetCollected, carCollected], backgroundColor: '#10b981', borderRadius: 8 },
+                { label: 'Balance Due (KSh)', data: [carpetBal, carBal], backgroundColor: '#f43f5e', borderRadius: 8 }
+              ]
+            },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } }, scales: { y: { beginAtZero: true } } }
+          });
+
+          const wrap = document.getElementById('statusChartWrap');
+          const emptyEl = document.getElementById('statusChartEmpty');
+          if (statusChartInstance) statusChartInstance.destroy();
+          if (!carpets.length) {
+            wrap.classList.add('hidden');
+            emptyEl.classList.remove('hidden');
+          } else {
+            wrap.classList.remove('hidden');
+            emptyEl.classList.add('hidden');
+            const statuses = ['Picked Up', 'Washing', 'Ready', 'Delivered'];
+            const counts = statuses.map(st => carpets.filter(c => c.status === st).length);
+            statusChartInstance = new Chart(document.getElementById('statusChart').getContext('2d'), {
+              type: 'doughnut',
+              data: { labels: statuses, datasets: [{ data: counts, backgroundColor: ['#94a3b8', '#0ea5e9', '#f59e0b', '#10b981'], borderWidth: 2, borderColor: '#ffffff' }] },
+              options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+            });
+          }
+        }
+        lucide.createIcons();
+      }
+
+      function populateSettings() {
+        document.getElementById('setBusinessName').value = state.settings.businessName;
+        document.getElementById('setCarpetRate').value = state.settings.carpetRate;
+        document.getElementById('setMinCharge').value = state.settings.minCarpetCharge || 0;
+        document.getElementById('setPochiNumber').value = state.settings.pochiNumber;
+        document.getElementById('setTplConfirm').value = state.settings.tplConfirm;
+        document.getElementById('setTplReady').value = state.settings.tplReady;
+        document.getElementById('setBackupFreq').value = state.settings.backupFrequency || 'daily';
+        document.getElementById('lastBackupBadge').textContent = state.settings.lastBackupAt
+          ? 'Last backup: ' + new Date(state.settings.lastBackupAt).toLocaleString('en-KE')
+          : 'Last backup: Never';
+
+        document.getElementById('carPriceSettingsBody').innerHTML = Object.keys(DEFAULT_CAR_PRICES).map(vt => `
+          <tr class="border-b border-slate-100">
+            <td class="py-1.5 pr-2 font-semibold text-slate-700 whitespace-nowrap">${escapeHtml(vt)}</td>
+            ${CAR_SERVICES.map(svc => {
+              const val = (state.settings.carPrices[vt] && state.settings.carPrices[vt][svc]) || DEFAULT_CAR_PRICES[vt][svc];
+              return `<td class="py-1.5 px-1"><input type="number" min="0" step="10" data-vt="${escapeHtml(vt)}" data-svc="${escapeHtml(svc)}" value="${val}" class="car-price-input w-20 px-2 py-1 border border-slate-200 rounded-lg text-xs focus:ring-2 focus:ring-sky-500 focus:outline-none" /></td>`;
+            }).join('')}
+          </tr>
+        `).join('');
+
+        const snaps = getSnapshots();
+        document.getElementById('backupSnapshotsList').innerHTML = snaps.length ? snaps.map(sn => `
+          <div class="flex items-center justify-between gap-2 bg-slate-50 rounded-xl px-3 py-2 text-xs">
+            <div>
+              <span class="font-bold text-slate-800">${escapeHtml(sn.reason)}</span>
+              <span class="text-slate-500"> · ${escapeHtml(sn.counts)}</span>
+              <span class="block text-[10px] text-slate-400">${new Date(sn.createdAt).toLocaleString('en-KE')}</span>
+            </div>
+            <button data-action="restore-snap" data-id="${escapeHtml(sn.id)}" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white border border-slate-200 hover:bg-sky-50 hover:text-sky-700 transition">Restore</button>
+          </div>
+        `).join('') : `<p class="text-xs text-slate-400">No snapshots yet. Tap <strong>Back Up Now</strong>.</p>`;
+      }
+
+      // ==================== CARPET FORM HELPERS ====================
+      let editingCarpetOriginalRate = null;
+
+      function addPieceRow(length = '', width = '') {
+        const container = document.getElementById('piecesContainer');
+        const row = document.createElement('div');
+        row.className = 'piece-row flex items-center gap-2';
+        row.innerHTML = `
+          <input type="number" step="0.1" min="0.5" placeholder="Length (ft)" class="piece-len flex-1 px-3 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none" required />
+          <span class="text-slate-400 font-bold">×</span>
+          <input type="number" step="0.1" min="0.5" placeholder="Width (ft)" class="piece-wid flex-1 px-3 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none" required />
+          <button type="button" class="remove-piece p-2 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="Remove"><i data-lucide="x" class="w-4 h-4"></i></button>
+        `;
+        row.querySelector('.piece-len').value = length;
+        row.querySelector('.piece-wid').value = width;
+        container.appendChild(row);
+        row.querySelector('.piece-len').addEventListener('input', updateLiveQuote);
+        row.querySelector('.piece-wid').addEventListener('input', updateLiveQuote);
+        row.querySelector('.remove-piece').addEventListener('click', () => {
+          if (container.querySelectorAll('.piece-row').length > 1) { row.remove(); updateLiveQuote(); }
+        });
+        lucide.createIcons();
+        updateLiveQuote();
+      }
+
+      function getActiveFormRate() {
+        const editId = document.getElementById('editCarpetId').value;
+        const useCurrent = document.getElementById('cUseCurrentRate').checked;
+        if (editId && editingCarpetOriginalRate != null && !useCurrent) return Number(editingCarpetOriginalRate);
+        return Number(state.settings.carpetRate) || 45;
+      }
+
+      function updateLiveQuote() {
+        let area = 0;
+        document.querySelectorAll('#piecesContainer .piece-row').forEach(row => {
+          area += (parseFloat(row.querySelector('.piece-len').value) || 0) * (parseFloat(row.querySelector('.piece-wid').value) || 0);
+        });
+        const rate = getActiveFormRate();
+        const rawTotal = Math.round(area * rate);
+        const minCharge = Number(state.settings.minCarpetCharge) || 0;
+        const appliedMin = area > 0 && minCharge > 0 && rawTotal < minCharge;
+        document.getElementById('liveArea').textContent = Number(area.toFixed(2));
+        document.getElementById('liveRate').textContent = fmtNum(rate);
+        document.getElementById('livePrice').textContent = 'KSh ' + fmtNum(appliedMin ? minCharge : rawTotal);
+        const minNote = document.getElementById('liveMinNote');
+        if (appliedMin) { minNote.textContent = `Minimum charge applied (KSh ${fmtNum(minCharge)})`; minNote.classList.remove('hidden'); }
+        else minNote.classList.add('hidden');
+      }
+
+      function openCarpetModal(order = null) {
+        document.getElementById('cPhoneError').classList.add('hidden');
+        document.getElementById('carpetModalTitle').textContent = order ? 'Edit Carpet Order ' + order.id : 'New Carpet Order';
+        document.getElementById('carpetSubmitBtn').textContent = order ? 'Save Changes' : 'Save Order & Prepare Message';
+        document.getElementById('editCarpetId').value = order ? order.id : '';
+        document.getElementById('cName').value = order ? order.name : '';
+        document.getElementById('cPhone').value = order ? order.phone : '';
+        document.getElementById('cLocation').value = order ? order.location : '';
+        document.getElementById('cStaff').value = order ? (order.staff || '') : '';
+        document.getElementById('cSchedule').value = order ? (order.schedule || '') : '';
+        document.getElementById('cNotes').value = order ? (order.notes || '') : '';
+
+        editingCarpetOriginalRate = order ? Number(order.rate) : null;
+        const rateWrap = document.getElementById('useCurrentRateWrap');
+        document.getElementById('cUseCurrentRate').checked = false;
+        if (order && Number(order.rate) !== Number(state.settings.carpetRate)) {
+          document.getElementById('cCurrentRateLabel').textContent = `KSh ${fmtNum(state.settings.carpetRate)}/ft²`;
+          rateWrap.classList.remove('hidden'); rateWrap.classList.add('flex');
+        } else {
+          rateWrap.classList.add('hidden'); rateWrap.classList.remove('flex');
+        }
+
+        const container = document.getElementById('piecesContainer');
+        container.innerHTML = '';
+        if (order && order.pieces && order.pieces.length) order.pieces.forEach(p => addPieceRow(p.length, p.width));
+        else addPieceRow('', '');
+        document.getElementById('carpetModal').classList.remove('hidden');
+        updateLiveQuote();
+      }
+
+      function openCarModal(car = null) {
+        document.getElementById('vPhoneError').classList.add('hidden');
+        document.getElementById('carModalTitle').textContent = car ? 'Edit Vehicle ' + car.plate : 'Log Car Wash Vehicle';
+        document.getElementById('carSubmitBtn').textContent = car ? 'Save Changes' : 'Log Vehicle';
+        document.getElementById('editCarId').value = car ? car.id : '';
+        if (car) {
+          document.getElementById('vPlate').value = car.plate;
+          document.getElementById('vPhone').value = car.phone || '';
+          document.getElementById('vStaff').value = car.staff || '';
+          document.getElementById('vType').value = car.type;
+          document.getElementById('vService').value = car.service;
+          document.getElementById('vPrice').value = car.price;
+        } else {
+          document.getElementById('carForm').reset();
+          updateCarDefaultPrice();
+        }
+        document.getElementById('carModal').classList.remove('hidden');
+      }
+
+      function updateCarDefaultPrice() {
+        const type = document.getElementById('vType').value;
+        const service = document.getElementById('vService').value;
+        const table = state.settings.carPrices || DEFAULT_CAR_PRICES;
+        document.getElementById('vPrice').value = (table[type] && table[type][service]) || (DEFAULT_CAR_PRICES[type] && DEFAULT_CAR_PRICES[type][service]) || 400;
+      }
+
+      function downloadCSV(filename, rows) {
+        const safe = v => typeof v === 'string' && /^[=+\-@]/.test(v) ? "'" + v : v;
+        const csv = rows.map(r => r.map(safe).map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = filename;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      // ==================== EVENT LISTENERS ====================
+      document.querySelectorAll('.nav-btn, .nav-btn-mobile').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+      document.querySelectorAll('.sum-sub-btn').forEach(btn => btn.addEventListener('click', () => switchSumSub(btn.dataset.sub)));
+
+      document.getElementById('carpetSearch').addEventListener('input', renderCarpets);
+      document.getElementById('carpetDateFilter').addEventListener('change', renderCarpets);
+      document.getElementById('carSearch').addEventListener('input', renderCars);
+      document.getElementById('carDateFilter').addEventListener('change', renderCars);
+      document.getElementById('summaryDateFilter').addEventListener('change', renderSummary);
+      document.getElementById('payHistorySearch').addEventListener('input', renderSummary);
+
+      document.querySelectorAll('.carpet-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          carpetFilter = btn.dataset.status;
+          document.querySelectorAll('.carpet-filter-btn').forEach(b => {
+            b.className = b === btn
+              ? 'carpet-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition bg-slate-900 text-white'
+              : 'carpet-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition bg-white text-slate-600 border border-slate-200';
+          });
+          renderCarpets();
+        });
+      });
+
+      document.querySelectorAll('.car-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          carFilter = btn.dataset.status;
+          document.querySelectorAll('.car-filter-btn').forEach(b => {
+            b.className = b === btn
+              ? 'car-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition bg-slate-900 text-white'
+              : 'car-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition bg-white text-slate-600 border border-slate-200';
+          });
+          renderCars();
+        });
+      });
+
+      document.querySelectorAll('.audit-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          auditFilter = btn.dataset.cat;
+          document.querySelectorAll('.audit-filter-btn').forEach(b => {
+            b.className = b === btn
+              ? 'audit-filter-btn px-3 py-1 rounded-full text-[11px] font-semibold bg-slate-900 text-white whitespace-nowrap'
+              : 'audit-filter-btn px-3 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 whitespace-nowrap';
+          });
+          renderSummary();
+        });
+      });
+
+      ['carpetModal', 'carModal', 'paymentModal', 'expenseModal', 'receiptModal', 'msgModal', 'confirmModal'].forEach(id => {
+        const el = document.getElementById(id);
+        el.addEventListener('click', (e) => { if (e.target === el) el.classList.add('hidden'); });
+      });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAllModals(); });
+
+      document.getElementById('btnNewCarpet').addEventListener('click', () => openCarpetModal(null));
+      document.getElementById('closeCarpetModal').addEventListener('click', () => document.getElementById('carpetModal').classList.add('hidden'));
+      document.getElementById('btnAddPiece').addEventListener('click', () => addPieceRow('', ''));
+      document.getElementById('cUseCurrentRate').addEventListener('change', updateLiveQuote);
+
+      document.getElementById('btnNewCar').addEventListener('click', () => openCarModal(null));
+      document.getElementById('closeCarModal').addEventListener('click', () => document.getElementById('carModal').classList.add('hidden'));
+      document.getElementById('vType').addEventListener('change', updateCarDefaultPrice);
+      document.getElementById('vService').addEventListener('change', updateCarDefaultPrice);
+
+      document.getElementById('payType').addEventListener('change', syncPaymentModalFields);
+      document.getElementById('closePaymentModal').addEventListener('click', () => document.getElementById('paymentModal').classList.add('hidden'));
+      document.getElementById('btnAddExpense').addEventListener('click', () => {
+        document.getElementById('expenseForm').reset();
+        document.getElementById('expenseModal').classList.remove('hidden');
+      });
+      document.getElementById('closeExpenseModal').addEventListener('click', () => document.getElementById('expenseModal').classList.add('hidden'));
+
+      document.getElementById('closeReceiptModal').addEventListener('click', () => document.getElementById('receiptModal').classList.add('hidden'));
+      document.getElementById('btnPrintReceipt').addEventListener('click', () => window.print());
+      document.getElementById('btnCopyReceipt').addEventListener('click', () => copyText(activeReceiptText, 'Receipt copied!'));
+
+      document.getElementById('closeMsgModal').addEventListener('click', () => document.getElementById('msgModal').classList.add('hidden'));
+      document.getElementById('msgText').addEventListener('input', updateMsgLinks);
+      document.getElementById('btnTplConfirm').addEventListener('click', () => {
+        if (!activeMsgOrder) return;
+        document.getElementById('msgText').value = fillTemplate(state.settings.tplConfirm, activeMsgOrder);
+        updateMsgLinks();
+      });
+      document.getElementById('btnTplReady').addEventListener('click', () => {
+        if (!activeMsgOrder) return;
+        document.getElementById('msgText').value = fillTemplate(state.settings.tplReady, activeMsgOrder);
+        updateMsgLinks();
+      });
+      document.getElementById('btnCopyMsg').addEventListener('click', () => copyText(document.getElementById('msgText').value, 'Message copied!'));
+
+      document.getElementById('confirmCancel').addEventListener('click', () => { confirmCallback = null; document.getElementById('confirmModal').classList.add('hidden'); });
+      document.getElementById('confirmOk').addEventListener('click', () => { if (confirmCallback) confirmCallback(); confirmCallback = null; document.getElementById('confirmModal').classList.add('hidden'); });
+
+      // Save Carpet Order
+      document.getElementById('carpetForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const phoneVal = document.getElementById('cPhone').value.trim();
+        if (!isValidPhone(phoneVal)) {
+          document.getElementById('cPhoneError').classList.remove('hidden');
+          document.getElementById('cPhone').focus();
+          return;
+        }
+        document.getElementById('cPhoneError').classList.add('hidden');
+
+        const pieces = [];
+        let area = 0;
+        document.querySelectorAll('#piecesContainer .piece-row').forEach(row => {
+          const length = parseFloat(row.querySelector('.piece-len').value) || 0;
+          const width = parseFloat(row.querySelector('.piece-wid').value) || 0;
+          if (length > 0 && width > 0) { pieces.push({ length, width }); area += length * width; }
+        });
+        if (!pieces.length) { showToast('Enter valid carpet dimensions.'); return; }
+
+        const rate = getActiveFormRate();
+        const minCharge = Number(state.settings.minCarpetCharge) || 0;
+        const rawTotal = Math.round(area * rate);
+        const total = minCharge > 0 && rawTotal < minCharge ? minCharge : rawTotal;
+        const editId = document.getElementById('editCarpetId').value;
+        const now = new Date().toISOString();
+
+        let savedOrder;
+        if (editId) {
+          const existing = state.carpets.find(c => c.id === editId);
+          if (existing) {
+            const oldRate = existing.rate;
+            const oldTotal = existing.total;
+            existing.name = document.getElementById('cName').value.trim();
+            existing.phone = phoneVal;
+            existing.location = document.getElementById('cLocation').value.trim();
+            existing.staff = document.getElementById('cStaff').value.trim();
+            existing.schedule = document.getElementById('cSchedule').value.trim();
+            existing.notes = document.getElementById('cNotes').value.trim();
+            existing.pieces = pieces;
+            existing.area = area;
+            existing.rate = rate;
+            existing.total = total;
+            reconcilePaid(existing, oldTotal, total);
+            existing.updatedAt = now;
+            if (oldRate !== rate) {
+              addAudit('Rate Change', 'Order Rate Overridden', `${existing.id}: KSh ${oldRate} → KSh ${rate}/ft² (Total KSh ${fmtNum(oldTotal)} → ${fmtNum(total)})`, existing.id);
+            } else {
+              addAudit('Order Edit', 'Carpet Order Edited', `${existing.id} (${existing.name}) updated · Total KSh ${fmtNum(total)}${existing.staff ? ' · Staff: ' + existing.staff : ''}`, existing.id);
+            }
+            savedOrder = existing;
+          }
+        } else {
+          const id = 'CP-' + state.nextCarpetNum++;
+          savedOrder = {
+            id, name: document.getElementById('cName').value.trim(), phone: phoneVal,
+            location: document.getElementById('cLocation').value.trim(),
+            staff: document.getElementById('cStaff').value.trim(),
+            schedule: document.getElementById('cSchedule').value.trim(),
+            notes: document.getElementById('cNotes').value.trim(),
+            pieces, area, rate, total, depositPaid: 0, status: 'Picked Up', paid: false,
+            payMethod: '', payRef: '', createdAt: now, updatedAt: now
+          };
+          state.carpets.unshift(savedOrder);
+          addAudit('Order', 'New Carpet Order', `${id} (${savedOrder.name}): ${Number(area.toFixed(1))} ft² @ KSh ${rate} = KSh ${fmtNum(total)}${savedOrder.staff ? ' · Staff: ' + savedOrder.staff : ''}`, id);
+        }
+
+        saveState(); updateStaffDatalist(); renderCarpets();
+        document.getElementById('carpetModal').classList.add('hidden');
+        showToast(editId ? 'Order updated!' : 'Order saved!');
+        if (!editId && savedOrder) openMessageModal(savedOrder, 'confirm');
+      });
+
+      // Save Car Wash
+      document.getElementById('carForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const phoneVal = document.getElementById('vPhone').value.trim();
+        if (phoneVal && !isValidPhone(phoneVal)) {
+          document.getElementById('vPhoneError').classList.remove('hidden');
+          document.getElementById('vPhone').focus();
+          return;
+        }
+        document.getElementById('vPhoneError').classList.add('hidden');
+
+        const editId = document.getElementById('editCarId').value;
+        const now = new Date().toISOString();
+        const plate = document.getElementById('vPlate').value.trim().toUpperCase();
+        const staff = document.getElementById('vStaff').value.trim();
+        const type = document.getElementById('vType').value;
+        const service = document.getElementById('vService').value;
+        const price = Number(document.getElementById('vPrice').value) || 0;
+
+        if (editId) {
+          const existing = state.cars.find(v => v.id === editId);
+          if (existing) {
+            const oldPrice = existing.price;
+            reconcilePaid(existing, oldPrice, price);
+              existing.plate = plate; existing.phone = phoneVal; existing.staff = staff;
+            existing.type = type; existing.service = service; existing.price = price; existing.updatedAt = now;
+            addAudit(oldPrice !== price ? 'Rate Change' : 'Order Edit', 'Vehicle Log Updated', `${existing.id} (${plate}): ${service} · KSh ${fmtNum(oldPrice)} → ${fmtNum(price)}${staff ? ' · Staff: ' + staff : ''}`, existing.id);
+          }
+        } else {
+          const id = 'CW-' + state.nextCarNum++;
+          state.cars.unshift({
+            id, plate, phone: phoneVal, staff, type, service, price, depositPaid: 0,
+            status: 'Washing', paid: false, payMethod: '', payRef: '', createdAt: now, updatedAt: now
+          });
+          addAudit('Order', 'Vehicle Logged', `${id} (${plate} · ${type}): ${service} · KSh ${fmtNum(price)}${staff ? ' · Staff: ' + staff : ''}`, id);
+        }
+        saveState(); updateStaffDatalist(); renderCars();
+        document.getElementById('carModal').classList.add('hidden');
+        showToast(editId ? 'Vehicle updated!' : 'Vehicle logged!');
+      });
+
+      // Record Payment / Optional Deposit / Balance
+      document.getElementById('paymentForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!activePayTarget) return;
+        const list = activePayTarget.type === 'carpet' ? state.carpets : state.cars;
+        const item = list.find(x => x.id === activePayTarget.id);
+        if (!item || item.paid) return;
+        const method = document.getElementById('payMethod').value;
+        const ref = document.getElementById('payRef').value.trim().toUpperCase();
+        if (/pochi|pesa/i.test(method)) {
+          if (!/^[A-Z0-9]{10}$/.test(ref)) { showToast('Enter the 10-character M-Pesa code, or choose Cash'); return; }
+          if (state.payments.some(p => p.ref === ref && !state.payments.some(r => r.type === 'Reversal' && r.orderId === p.orderId && r.createdAt >= p.createdAt))) { showToast('That M-Pesa code is already recorded'); return; }
+        }
+        const total = activePayTarget.type === 'carpet' ? item.total : item.price;
+        const payTypeChoice = document.getElementById('payType').value;
+        const now = new Date().toISOString();
+        const label = activePayTarget.type === 'carpet' ? item.name : item.plate;
+
+        if (payTypeChoice === 'Deposit' && !activePayTarget.hasDeposit) {
+          const depAmt = Number(document.getElementById('payDepositAmount').value) || 0;
+          if (depAmt <= 0 || depAmt >= total) {
+            document.getElementById('payDepositErr').classList.remove('hidden');
+            return;
+          }
+          item.depositPaid = depAmt;
+          item.payMethod = method;
+          item.payRef = ref;
+          item.updatedAt = now;
+          state.payments.unshift({
+            id: 'PAY-' + state.nextPayNum++, orderId: item.id, orderType: activePayTarget.type,
+            label, type: 'Deposit', amount: depAmt, method, ref, createdAt: now
+          });
+          addAudit('Payment', 'Deposit Recorded', `${item.id} (${label}): KSh ${fmtNum(depAmt)} via ${method}${ref ? ' (Ref: ' + ref + ')' : ''}`, item.id);
+          showToast(`Deposit of KSh ${fmtNum(depAmt)} saved!`);
+        } else {
+          const bal = getBalance(item, total);
+          const recType = activePayTarget.hasDeposit ? 'Balance Settlement' : 'Full Payment';
+          item.paid = true;
+          item.payMethod = method;
+          item.payRef = ref || item.payRef;
+          item.updatedAt = now;
+          state.payments.unshift({
+            id: 'PAY-' + state.nextPayNum++, orderId: item.id, orderType: activePayTarget.type,
+            label, type: recType, amount: bal, method, ref, createdAt: now
+          });
+          addAudit('Payment', `${recType} Recorded`, `${item.id} (${label}): KSh ${fmtNum(bal)} via ${method}${ref ? ' (Ref: ' + ref + ')' : ''}`, item.id);
+          showToast(`${recType} recorded!`);
+        }
+
+        saveState();
+        if (activePayTarget.type === 'carpet') renderCarpets(); else renderCars();
+        document.getElementById('paymentModal').classList.add('hidden');
+      });
+
+      document.getElementById('btnReversePayment').addEventListener('click', () => {
+        if (!activePayTarget) return;
+        const list = activePayTarget.type === 'carpet' ? state.carpets : state.cars;
+        const item = list.find(x => x.id === activePayTarget.id);
+        if (!item) return;
+        const total = activePayTarget.type === 'carpet' ? item.total : item.price;
+        backfill(item, getCollected(item, total));
+        const reversedAmt = Object.values(netByMethod(item.id)).reduce((a, b) => a + b, 0);
+        const label = activePayTarget.type === 'carpet' ? item.name : item.plate;
+        const now = new Date().toISOString();
+
+        item.paid = false;
+        item.depositPaid = 0;
+        item.payMethod = '';
+        item.payRef = '';
+        item.updatedAt = now;
+        if (reversedAmt > 0) {
+          let parts = Object.entries(netByMethod(item.id)).filter(([, a]) => a > 0);
+          if (!parts.length) parts = [['Adjustment', reversedAmt]];
+          parts.forEach(([method, amount]) => state.payments.unshift({
+            id: 'PAY-' + state.nextPayNum++, orderId: item.id, orderType: activePayTarget.type,
+            label, type: 'Reversal', amount, method, ref: '', createdAt: now
+          }));
+          addAudit('Payment', 'Payment Reversed', `${item.id} (${label}): Reversed KSh ${fmtNum(reversedAmt)} back to Unpaid`, item.id);
+        }
+        saveState();
+        if (activePayTarget.type === 'carpet') renderCarpets(); else renderCars();
+        document.getElementById('paymentModal').classList.add('hidden');
+        showToast('Payment reversed to Unpaid');
+      });
+
+      // Save Expense
+      document.getElementById('expenseForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const amount = Number(document.getElementById('expAmount').value) || 0;
+        if (amount <= 0) return;
+        const category = document.getElementById('expCategory').value;
+        const note = document.getElementById('expNote').value.trim();
+        const id = 'EX-' + state.nextExpenseNum++;
+        state.expenses.unshift({ id, category, amount, note, createdAt: new Date().toISOString() });
+        addAudit('Expense', 'Expense Logged', `${id} (${category}): KSh ${fmtNum(amount)}${note ? ' — ' + note : ''}`, id);
+        saveState(); renderSummary();
+        document.getElementById('expenseModal').classList.add('hidden');
+        showToast('Expense logged!');
+      });
+
+      // Delegated Carpet Actions
+      document.getElementById('carpetList').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const { action, id } = btn.dataset;
+        const order = state.carpets.find(c => c.id === id);
+        if (!order) return;
+
+        if (action === 'pay-carpet') openPaymentModal('carpet', order);
+        else if (action === 'move-carpet') {
+          const prev = order.status;
+          order.status = btn.dataset.next;
+          order.updatedAt = new Date().toISOString();
+          addAudit('Status', 'Carpet Status Changed', `${order.id} (${order.name}): ${prev} → ${order.status}`, order.id);
+          saveState(); renderCarpets();
+          if (order.status === 'Ready' && prev === 'Washing') openMessageModal(order, 'ready');
+          else showToast(`Moved to ${order.status}`);
+        } else if (action === 'msg-carpet') openMessageModal(order, order.status === 'Ready' ? 'ready' : 'confirm');
+        else if (action === 'receipt-carpet') openReceiptModal('carpet', order);
+        else if (action === 'edit-carpet') openCarpetModal(order);
+        else if (action === 'delete-carpet') {
+          openConfirm('Delete Order', `Delete carpet order ${order.id} for ${order.name}?`, () => {
+            state.carpets = state.carpets.filter(c => c.id !== id);
+            addAudit('Order', 'Carpet Order Deleted', `Deleted ${order.id} (${order.name}, KSh ${fmtNum(order.total)})`, order.id);
+            saveState(); renderCarpets(); showToast('Order deleted');
+          });
+        }
+      });
+
+      // Delegated Car Wash Actions
+      document.getElementById('carList').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const { action, id } = btn.dataset;
+        const car = state.cars.find(v => v.id === id);
+        if (!car) return;
+
+        if (action === 'pay-car') openPaymentModal('car', car);
+        else if (action === 'move-car') {
+          const prev = car.status;
+          car.status = btn.dataset.next;
+          car.updatedAt = new Date().toISOString();
+          addAudit('Status', 'Vehicle Status Changed', `${car.id} (${car.plate}): ${prev} → ${car.status}`, car.id);
+          saveState(); renderCars();
+          if (car.status === 'Ready' && prev === 'Washing' && car.phone) openMessageModal({ ...car, isCar: true }, 'ready');
+          else showToast(`Vehicle marked ${car.status}`);
+        } else if (action === 'msg-car') openMessageModal({ ...car, isCar: true }, 'ready');
+        else if (action === 'receipt-car') openReceiptModal('car', car);
+        else if (action === 'edit-car') openCarModal(car);
+        else if (action === 'delete-car') {
+          openConfirm('Delete Vehicle', `Remove ${car.plate} from car wash log?`, () => {
+            state.cars = state.cars.filter(v => v.id !== id);
+            addAudit('Order', 'Vehicle Deleted', `Deleted ${car.id} (${car.plate}, KSh ${fmtNum(car.price)})`, car.id);
+            saveState(); renderCars(); showToast('Vehicle removed');
+          });
+        }
+      });
+
+      // Delegated Expense Delete
+      document.getElementById('expenseList').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action="delete-expense"]');
+        if (!btn) return;
+        const id = btn.dataset.id;
+        const ex = state.expenses.find(x => x.id === id);
+        if (!ex) return;
+        openConfirm('Delete Expense', 'Remove this expense record?', () => {
+          state.expenses = state.expenses.filter(x => x.id !== id);
+          addAudit('Expense', 'Expense Deleted', `Deleted ${ex.id} (${ex.category}, KSh ${fmtNum(ex.amount)})`, ex.id);
+          saveState(); renderSummary(); showToast('Expense removed');
+        });
+      });
+
+      // Settings Save (with full Audit Trail diffing)
+      document.getElementById('btnSaveSettings').addEventListener('click', () => {
+        const old = JSON.parse(JSON.stringify(state.settings));
+        const newName = document.getElementById('setBusinessName').value.trim() || DEFAULT_SETTINGS.businessName;
+        const newRate = Math.max(1, Number(document.getElementById('setCarpetRate').value) || 45);
+        const newMin = Math.max(0, Number(document.getElementById('setMinCharge').value) || 0);
+        const newPochi = document.getElementById('setPochiNumber').value.trim() || DEFAULT_SETTINGS.pochiNumber;
+
+        const diffs = [];
+        if (old.businessName !== newName) diffs.push(`Business: ${old.businessName} → ${newName}`);
+        if (Number(old.carpetRate) !== newRate) diffs.push(`Carpet Rate: KSh ${old.carpetRate} → KSh ${newRate}/ft²`);
+        if (Number(old.minCarpetCharge || 0) !== newMin) diffs.push(`Min Charge: KSh ${old.minCarpetCharge || 0} → KSh ${newMin}`);
+        if (old.pochiNumber !== newPochi) diffs.push(`Pochi No.: ${old.pochiNumber} → ${newPochi}`);
+
+        state.settings.businessName = newName;
+        state.settings.carpetRate = newRate;
+        state.settings.minCarpetCharge = newMin;
+        state.settings.pochiNumber = newPochi;
+        state.settings.tplConfirm = document.getElementById('setTplConfirm').value.trim() || DEFAULT_SETTINGS.tplConfirm;
+        state.settings.tplReady = document.getElementById('setTplReady').value.trim() || DEFAULT_SETTINGS.tplReady;
+
+        document.querySelectorAll('.car-price-input').forEach(inp => {
+          const vt = inp.dataset.vt;
+          const svc = inp.dataset.svc;
+          const val = Math.max(0, Number(inp.value) || 0);
+          if (!state.settings.carPrices[vt]) state.settings.carPrices[vt] = {};
+          if (Number(old.carPrices?.[vt]?.[svc]) !== val) {
+            diffs.push(`${vt} ${svc}: KSh ${old.carPrices?.[vt]?.[svc] ?? 0} → ${val}`);
+          }
+          state.settings.carPrices[vt][svc] = val;
+        });
+
+        if (diffs.length) {
+          addAudit('Rate Change', 'Rates / Settings Updated', diffs.join(' · '));
+        }
+        saveState(); renderHeader(); showToast('Settings saved!');
+      });
+
+      // Backup Frequency & Manual Backup
+      document.getElementById('setBackupFreq').addEventListener('change', (e) => {
+        const oldFreq = state.settings.backupFrequency;
+        state.settings.backupFrequency = e.target.value;
+        addAudit('Backup', 'Auto-Backup Frequency Changed', `${oldFreq} → ${e.target.value}`);
+        saveState();
+        showToast(`Auto-backup set to ${e.target.value}`);
+      });
+
+      document.getElementById('btnBackupNow').addEventListener('click', () => {
+        createBackupSnapshot('Manual');
+        populateSettings();
+        showToast('Snapshot saved!');
+      });
+
+      document.getElementById('backupSnapshotsList').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action="restore-snap"]');
+        if (!btn) return;
+        const snap = getSnapshots().find(s => s.id === btn.dataset.id);
+        if (!snap) return;
+        openConfirm('Restore Snapshot', `Restore backup from ${new Date(snap.createdAt).toLocaleString('en-KE')}?`, () => {
+          createBackupSnapshot('Pre-Restore Safety');
+          const log = state.auditLog, next = state.nextAuditNum;
+          state = ensureSchema(snap.data);
+          state.auditLog = mergeArraysById(state.auditLog, log, 'createdAt');
+          state.nextAuditNum = Math.max(next, state.nextAuditNum);
+          addAudit('Backup', 'Snapshot Restored', `Restored ${snap.reason} (${snap.counts})`);
+          saveState(); renderAll(); showToast('Snapshot restored!');
+        });
+      });
+
+      document.getElementById('btnBackupJson').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = `shinecity_backup_${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        state.settings.lastBackupAt = new Date().toISOString();
+        addAudit('Backup', 'JSON Backup Exported', `Exported ${state.carpets.length} carpets, ${state.cars.length} cars, ${state.payments.length} payments`);
+        saveState(); populateSettings(); showToast('Backup downloaded!');
+      });
+
+      // Safe Merge-on-Import JSON Sync
+      document.getElementById('inputRestoreJson').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            if (!parsed || (!Array.isArray(parsed.carpets) && !Array.isArray(parsed.cars))) {
+              showToast('Invalid backup file.'); return;
+            }
+            openConfirm('Merge Import Backup', 'Merge this file into your current data? All existing records will be kept and newer updates added.', () => {
+              const inc = remapConflicts(ensureSchema(parsed));
+              state.carpets = mergeArraysById(state.carpets, inc.carpets, 'updatedAt');
+              state.cars = mergeArraysById(state.cars, inc.cars, 'updatedAt');
+              state.payments = mergeArraysById(state.payments, inc.payments, 'createdAt');
+              state.expenses = mergeArraysById(state.expenses, inc.expenses, 'createdAt');
+              state.auditLog = mergeArraysById(state.auditLog, inc.auditLog, 'createdAt');
+              state.nextCarpetNum = Math.max(state.nextCarpetNum, inc.nextCarpetNum);
+              state.nextCarNum = Math.max(state.nextCarNum, inc.nextCarNum);
+              state.nextExpenseNum = Math.max(state.nextExpenseNum, inc.nextExpenseNum);
+              state.nextPayNum = Math.max(state.nextPayNum, inc.nextPayNum);
+              state.nextAuditNum = Math.max(state.nextAuditNum, inc.nextAuditNum);
+              addAudit('Backup', 'JSON Backup Merged', `Merged data from ${file.name} (${inc.carpets.length} carpets, ${inc.cars.length} cars)`);
+              saveState(); renderAll(); showToast('Data merged successfully!');
+            });
+          } catch (err) { showToast('Could not read JSON backup.'); }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      document.getElementById('btnRestoreSample').addEventListener('click', () => {
+        openConfirm('Restore Sample Data', 'Replace current records with sample Kisii Shine City data?', () => {
+          state = getSampleData(); saveState(); renderAll(); showToast('Sample data restored');
+        });
+      });
+
+      document.getElementById('btnClearAll').addEventListener('click', () => {
+        openConfirm('Clear All Data', 'Permanently clear all carpet orders, car wash logs, payments, and expenses from this device? The action will be logged in Audit Trail.', () => {
+          createBackupSnapshot('Pre-Clear Safety');
+          state.carpets = []; state.cars = []; state.payments = []; state.expenses = [];
+          state.nextCarpetNum = 101; state.nextCarNum = 201; state.nextExpenseNum = 1; state.nextPayNum = 1;
+          addAudit('Backup', 'All Data Cleared', 'All orders, payments, and expenses cleared (safety snapshot saved).');
+          saveState(); renderAll(); showToast('Data cleared (safety snapshot saved)');
+        });
+      });
+
+      // CSV Exports
+      document.getElementById('btnExportCarpets').addEventListener('click', () => {
+        const rows = [['Order ID', 'Client', 'Phone', 'Location', 'Staff', 'Schedule', 'Dimensions', 'Area (ft2)', 'Rate', 'Total (KSh)', 'Deposit Paid', 'Balance Due', 'Status', 'Paid', 'Method', 'M-Pesa Ref', 'Notes', 'Created']];
+        state.carpets.forEach(c => {
+          const dims = (c.pieces || []).map(p => `${p.length}x${p.width}`).join('; ');
+          rows.push([c.id, c.name, c.phone, c.location, c.staff || '', c.schedule || '', dims, c.area, c.rate, c.total, c.depositPaid || 0, getBalance(c, c.total), c.status, c.paid ? 'Yes' : 'No', c.payMethod || '', c.payRef || '', c.notes || '', c.createdAt]);
+        });
+        downloadCSV('shinecity_carpets.csv', rows); showToast('Carpets CSV exported');
+      });
+
+      document.getElementById('btnExportCars').addEventListener('click', () => {
+        const rows = [['ID', 'Plate', 'Phone', 'Staff', 'Vehicle Type', 'Service', 'Price (KSh)', 'Deposit Paid', 'Balance Due', 'Status', 'Paid', 'Method', 'M-Pesa Ref', 'Created']];
+        state.cars.forEach(v => {
+          rows.push([v.id, v.plate, v.phone, v.staff || '', v.type, v.service, v.price, v.depositPaid || 0, getBalance(v, v.price), v.status, v.paid ? 'Yes' : 'No', v.payMethod || '', v.payRef || '', v.createdAt]);
+        });
+        downloadCSV('shinecity_carwash.csv', rows); showToast('Car Wash CSV exported');
+      });
+
+      document.getElementById('btnExportPayments').addEventListener('click', () => {
+        const rows = [['Payment ID', 'Order ID', 'Type', 'Client / Plate', 'Amount (KSh)', 'Method', 'M-Pesa Ref', 'Date']];
+        state.payments.forEach(p => rows.push([p.id, p.orderId, p.type, p.label, p.amount, p.method, p.ref || '', p.createdAt]));
+        downloadCSV('shinecity_payments.csv', rows); showToast('Payments CSV exported');
+      });
+
+      document.getElementById('btnExportExpenses').addEventListener('click', () => {
+        const rows = [['ID', 'Category', 'Amount (KSh)', 'Note', 'Created']];
+        state.expenses.forEach(ex => rows.push([ex.id, ex.category, ex.amount, ex.note || '', ex.createdAt]));
+        downloadCSV('shinecity_expenses.csv', rows); showToast('Expenses CSV exported');
+      });
+
+      document.getElementById('btnExportAudit').addEventListener('click', () => {
+        const rows = [['Audit ID', 'Category', 'Action', 'Details', 'Ref ID', 'Timestamp', 'User', 'Changes']];
+        state.auditLog.forEach(a => rows.push([a.id, a.category, a.action, a.details, a.refId || '', a.createdAt, a.user || '', a.changes ? JSON.stringify(a.changes) : '']));
+        downloadCSV('shinecity_audit_trail.csv', rows); showToast('Audit Trail CSV exported');
+      });
+
+      document.getElementById('btnClosing').addEventListener('click', () => {
+        const today = a => a.filter(x => inDateRange(x.createdAt, 'today'));
+        const by = {}, staff = {};
+        today(state.payments).forEach(p => { by[p.method] = (by[p.method] || 0) + (isOut(p) ? -p.amount : p.amount); });
+        const all = [...state.carpets, ...state.cars];
+        today(all).forEach(o => { const k = o.staff || 'Unassigned'; staff[k] = staff[k] || [0, 0]; staff[k][0]++; });
+        today(state.payments).forEach(p => { const k = all.find(o => o.id === p.orderId)?.staff || 'Unassigned'; staff[k] = staff[k] || [0, 0]; staff[k][1] += isOut(p) ? -p.amount : p.amount; });
+        const cash = Object.values(by).reduce((a, b) => a + b, 0), spent = today(state.expenses).reduce((a, x) => a + x.amount, 0);
+        copyText([`${state.settings.businessName}: closing ${new Date().toLocaleDateString('en-KE')}`,
+          ...Object.entries(by).map(([k, v]) => `${k}: KSh ${fmtNum(v)}`),
+          `Collected: KSh ${fmtNum(cash)}`, `Expenses: KSh ${fmtNum(spent)}`, `Net: KSh ${fmtNum(cash - spent)}`, 'Work logged today:',
+          ...Object.entries(staff).map(([k, [n, v]]) => `${k}: ${n} job(s), collected KSh ${fmtNum(v)}`)].join('\n'), 'Closing report copied!');
+      });
+      document.getElementById('btnExportStatement').addEventListener('click', () => {
+        const mode = document.getElementById('summaryDateFilter').value;
+        const carpets = state.carpets.filter(c => inDateRange(c.createdAt, mode));
+        const cars = state.cars.filter(v => inDateRange(v.createdAt, mode));
+        const expenses = state.expenses.filter(ex => inDateRange(ex.createdAt, mode));
+        const cashOf = t => state.payments.filter(p => p.orderType === t && inDateRange(p.createdAt, mode)).reduce((s, p) => s + (isOut(p) ? -p.amount : p.amount), 0);
+        const carpetCol = cashOf('carpet'), carCol = cashOf('car');
+        const totalExp = expenses.reduce((s, ex) => s + ex.amount, 0);
+        const rows = [
+          ['Line Item', 'Amount (KSh)'],
+          ['Carpet Cleaning Revenue (Collected)', carpetCol],
+          ['Car Wash Revenue (Collected)', carCol],
+          ['Total Cash Collected', carpetCol + carCol],
+          ['Receivables (Unpaid Balances)', carpets.reduce((s, c) => s + getBalance(c, c.total), 0) + cars.reduce((s, v) => s + getBalance(v, v.price), 0)],
+          ['Total Expenses', -totalExp],
+          ['Net Profit (Cash)', (carpetCol + carCol) - totalExp]
+        ];
+        downloadCSV(`shinecity_pnl_${mode}.csv`, rows); showToast('P&L Statement exported');
+      });
+
+      // ---- Staff sign-in (shared-device deterrent, not server security) ----
+const USERS_KEY='shinecity_users';
+var currentUser=null;
+const getUsers=()=>{try{return JSON.parse(localStorage.getItem(USERS_KEY))||[]}catch(e){return[]}};
+async function hashPin(pin,salt){const s=salt+':'+pin;if(window.crypto&&crypto.subtle){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}let h=5381;for(const c of s)h=(h*33^c.charCodeAt(0))>>>0;return'f'+h}
+function lockScreen(adding){
+  const users=getUsers(),make=adding||!users.length,d=document.createElement('div');
+  d.style.cssText='position:fixed;inset:0;z-index:9999;background:#0f172a;display:flex;align-items:center;justify-content:center;padding:16px';
+  d.innerHTML=`<div style="background:#fff;color:#0f172a;border-radius:16px;padding:20px;width:100%;max-width:320px"><b>${make?(users.length?'Add staff member':'Create the owner account'):'Staff sign in'}</b>
+  ${make?'<input id="lkName" placeholder="Name">':`<select id="lkName">${users.map(u=>`<option>${escapeHtml(u.name)}</option>`).join('')}</select>`}
+  <input id="lkPin" type="password" inputmode="numeric" placeholder="PIN (4+ digits)"><button id="lkGo">${make?'Save':'Sign in'}</button>${adding?'<button id="lkX">Cancel</button>':''}</div>`;
+  d.querySelectorAll('input,select,button').forEach(e=>e.style.cssText='display:block;width:100%;margin-top:10px;padding:10px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#0f172a');
+  document.body.appendChild(d);
+  if(adding)d.querySelector('#lkX').onclick=()=>d.remove();
+  d.querySelector('#lkGo').onclick=async()=>{
+    const name=d.querySelector('#lkName').value.trim(),pin=d.querySelector('#lkPin').value,all=getUsers();
+    if(!name||!/^\d{4,}$/.test(pin))return showToast('Enter a name and a PIN of 4+ digits');
+    if(make){if(all.some(u=>u.name===name))return showToast('That name already exists');const salt=String(Math.random()).slice(2);all.push({name,salt,hash:await hashPin(pin,salt),owner:!all.length});localStorage.setItem(USERS_KEY,JSON.stringify(all));}
+    else{const u=all.find(x=>x.name===name);if(await hashPin(pin,u.salt)!==u.hash)return showToast('Wrong PIN')}
+    d.remove();if(!adding){currentUser=name;addAudit('Staff','Signed In',name);saveState();renderAll();userBar()}else showToast('Staff added');
+  };
+}
+function userBar(){
+  let b=document.getElementById('userBar');if(!b){b=document.createElement('div');b.id='userBar';b.style.cssText='text-align:center;padding:8px 8px 90px;font-size:12px';document.body.appendChild(b)}
+  const owner=getUsers().find(u=>u.name===currentUser)?.owner;
+  b.innerHTML=`Signed in: <b>${escapeHtml(currentUser)}</b> · <button id="ubOut"><u>Sign out</u></button>${owner?' · <button id="ubAdd"><u>Add staff</u></button>':''}`;
+  b.querySelector('#ubOut').onclick=()=>location.reload();
+  if(owner){b.querySelector('#ubAdd').onclick=()=>lockScreen(true);
+    b.insertAdjacentHTML('beforeend',' · <button id="ubFloat"><u>Opening float</u></button> · <button id="ubDel"><u>Remove staff</u></button>');
+    b.querySelector('#ubFloat').onclick=()=>{const v=prompt('Starting cash float (KSh)',state.settings.openingFloat||0);if(v!==null&&Number(v)>=0){state.settings.openingFloat=Number(v);saveState()}};
+    b.querySelector('#ubDel').onclick=()=>{const n=prompt('Name of staff member to remove');const all=getUsers(),u=all.find(x=>x.name===n&&!x.owner);if(!u)return showToast('No such staff member');localStorage.setItem(USERS_KEY,JSON.stringify(all.filter(x=>x!==u)));addAudit('Staff','Removed',n);saveState()};}
+}
+// ---- Audit: record old → new values on every save ----
+function auditDiff(){
+  let old;try{old=JSON.parse(localStorage.getItem(STORAGE_KEY))}catch(e){}
+  if(!old)return;const found=[];
+  const show=v=>v===undefined?'—':JSON.stringify(v).slice(0,60);
+  const cmp=(id,a,b)=>{const ch=[...new Set([...Object.keys(a),...Object.keys(b)])].filter(k=>!['updatedAt','lastBackupAt'].includes(k)&&JSON.stringify(a[k])!==JSON.stringify(b[k])).map(k=>({field:k,from:a[k],to:b[k]}));if(ch.length)found.push({id,ch,text:ch.map(c=>`${c.field}: ${show(c.from)} → ${show(c.to)}`).join('; ')})};
+  for(const key of['carpets','cars','expenses']){const was=new Map((old[key]||[]).map(x=>[x.id,x]));for(const x of state[key]){if(was.has(x.id))cmp(x.id,was.get(x.id),x);was.delete(x.id)}was.forEach((x,id)=>found.push({id,ch:[{field:'record',from:x,to:null}],text:'record removed: '+show(x)}))}
+  cmp('Settings',old.settings||{},state.settings||{});
+  if(found.length>20)return addAudit('Change','Bulk Change',`${found.length} records changed (restore, merge or clear)`);
+  found.forEach(f=>{addAudit('Change','Values Changed',`${f.id}: ${f.text}`,f.id);state.auditLog[0].changes=f.ch});
+}
+// ---- Statement + PDF ----
+function statement(from,to){
+  const a=from?new Date(from+'T00:00:00').getTime():0,z=to?new Date(to+'T23:59:59.999').getTime():Date.now();
+  const t=x=>new Date(x.createdAt).getTime(),sign=p=>(isOut(p)?-1:1)*p.amount,sum=(l,f)=>l.reduce((s,x)=>s+f(x),0);
+  const orders=[...state.carpets.map(o=>({o,total:o.total})),...state.cars.map(o=>({o,total:o.price}))];
+  const pays=[...state.payments];
+  const drift=orders.map(({o,total})=>[o.id,getCollected(o,total),Math.min(total,sum(pays.filter(p=>p.orderId===o.id),sign))]).filter(d=>d[1]!==d[2]);
+  const float=Number(state.settings.openingFloat)||0,byMethod={};
+  const owed=end=>{let due=0,credit=0,list=[];orders.filter(({o})=>t(o)<=end).forEach(({o,total})=>{const bal=total-sum(pays.filter(p=>p.orderId===o.id&&t(p)<=end),sign);if(bal>0){due+=bal;list.push([o.id,o.name||o.plate||'',bal])}else credit-=bal});return{due,credit,list}};
+  const inP=x=>t(x)>=a&&t(x)<=z,before=x=>t(x)<a;
+  const openCash=float+sum(pays.filter(before),sign)-sum(state.expenses.filter(before),x=>x.amount);
+  const collected=sum(pays.filter(inP),sign),spent=sum(state.expenses.filter(inP),x=>x.amount),earned=sum(orders.filter(({o})=>inP(o)),x=>x.total);
+  const o0=owed(a-1),o1=owed(z);
+  pays.filter(p=>t(p)<=z).forEach(p=>byMethod[p.method]=(byMethod[p.method]||0)+sign(p));
+  return{drift,float,byMethod,openCash,collected,spent,earned,closeCash:openCash+collected-spent,o0,o1,adj:(o1.due-o1.credit)-(o0.due-o0.credit)-earned+collected};
+}
+function statementHTML(from,to){
+  const s=statement(from,to),row=(l,v)=>`<tr><td>${l}</td><td>${typeof v==='number'?fmtNum(v):v}</td></tr>`,sec=(h,r)=>`<h3>${h}</h3><table>${r}</table>`;
+  return`<!doctype html><title>Statement ${from||'start'} to ${to||'today'}</title><style>body{font:13px Arial,sans-serif;margin:32px;color:#0f172a}table{width:100%;border-collapse:collapse}td{padding:6px;border-bottom:1px solid #ddd}td:last-child{text-align:right}h2{margin:0}h3{margin:20px 0 6px}</style>
+  <h2>${escapeHtml(state.settings.businessName)}</h2><div>Financial statement (KSh): ${from||'start'} to ${to||'today'}. Prepared by ${escapeHtml(currentUser||'—')}, ${new Date().toLocaleString('en-KE')}</div>
+  ${sec('Revenue earned (orders booked in period)',row('Revenue earned',s.earned))}
+  ${sec('Cash',row('Opening cash position',s.openCash)+row('Cash collected (net of refunds)',s.collected)+row('Less expenses',-s.spent)+row('<b>Closing cash position</b>',s.closeCash))}
+  ${sec('Receivables',row('Opening receivables',s.o0.due)+row('<b>Outstanding receivables at close</b>',s.o1.due)+row('Customer credits / refunds owed',s.o1.credit)+row('Adjustments from edits or deletions',s.adj))}
+  ${sec('Money received to date, by method (before expenses)',Object.entries(s.byMethod).map(([k,v])=>row(escapeHtml(k),v)).join('')||row('None',0))}
+  ${s.drift.length?sec('WARNING: order and ledger disagree (order says / ledger says)',s.drift.map(d=>row(escapeHtml(d[0]),fmtNum(d[1])+' / '+fmtNum(d[2]))).join('')):'<p>Ledger check: all orders match.</p>'}
+  ${sec('Who owes',s.o1.list.map(([i,n,v])=>row(escapeHtml(i+' '+n),v)).join('')||row('Nobody',0))}
+  <p>Opening cash = starting float (KSh ${fmtNum(s.float)}) plus recorded payments minus expenses before this period.</p>`;
+}
+function printPDF(html){const f=document.createElement('iframe');f.style.cssText='position:fixed;width:0;height:0;border:0';f.onload=()=>{f.contentWindow.focus();f.contentWindow.print();setTimeout(()=>f.remove(),60000)};f.srcdoc=html;document.body.appendChild(f)}
+const isOwner=()=>!!getUsers().find(u=>u.name===currentUser)?.owner;
+const OWNER_ONLY='[data-action^="delete"],[data-action="restore-snap"],#btnReversePayment,#btnSaveSettings,#btnClearAll,#btnRestoreSample,#btnBackupJson,#inputRestoreJson,#setBackupFreq,#btnBackupNow,#btnClosing,#btnExportStatement,#stPdf,#btnExportCarpets,#btnExportCars,#btnExportPayments,#btnExportExpenses,#btnExportAudit,#btnAddExpense,[data-action^="edit-"]';
+function guard(e){if(!isOwner()&&e.target.closest&&e.target.closest(OWNER_ONLY)){e.preventDefault();e.stopImmediatePropagation();showToast('Owner only')}}
+function initExtras(){
+  ['click','change'].forEach(n=>document.addEventListener(n,guard,true));
+  document.addEventListener('submit',e=>{const id=e.target.id;if(!isOwner()&&(id==='expenseForm'||(id==='carForm'&&document.getElementById('editCarId').value)||(id==='carpetForm'&&document.getElementById('editCarpetId').value))){e.preventDefault();e.stopImmediatePropagation();showToast('Owner only')}},true);
+  if(navigator.webdriver)window.__sc={statement,statementHTML,populateSettings,state:()=>state};
+  if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js?app='+encodeURIComponent(location.pathname.split('/').pop())).catch(()=>{});
+  const btn=document.getElementById('btnExportStatement'),w=document.createElement('span');
+  w.innerHTML='<input type="date" id="stFrom" aria-label="Statement from" class="border rounded text-xs p-1"> <input type="date" id="stTo" aria-label="Statement to" class="border rounded text-xs p-1"> <button type="button" id="stPdf" class="bg-slate-900 text-white text-xs font-semibold px-3 py-1.5 rounded">PDF statement</button>';
+  btn.after(w);
+  w.querySelector('#stPdf').onclick=()=>printPDF(statementHTML(w.querySelector('#stFrom').value,w.querySelector('#stTo').value));
+  setInterval(checkAutoBackup,3600000);
+  document.addEventListener('visibilitychange',checkAutoBackup);
+  navigator.storage?.persist?.();
+  lockScreen();
+}
+
+// Init
+      checkAutoBackup();
+      renderAll();
+      switchTab('carpets');
+initExtras();
+    })();
+  </script>
+</body>
+</html>
